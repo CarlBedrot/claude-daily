@@ -144,7 +144,8 @@ No `.env.example` exists. All env vars are documented in `.github/workflows/gene
 
 ## Deployment
 
-- **Hosting:** Vercel. There is no git auto-deploy: the site is deployed only by the last step of the workflow, which runs even if generation fails
+- **Hosting:** Vercel. There is no Vercel git integration. `.github/workflows/deploy.yml` deploys on every push to main (and on manual dispatch)
+- **Daily briefing:** written by a Claude Code scheduled task (cloud session on the owner's subscription) that researches the day's news, writes `data/YYYY-MM-DD.json`, and merges it to main via a PR. `generate.yml` is the older API-based generator; it is disabled
 - **CI:** GitHub Actions workflow (`.github/workflows/generate.yml`)
   - Runs daily at 07:00 UTC via cron + manual `workflow_dispatch`
   - Fetches sources, generates briefing, commits `data/` to main, deploys to Vercel
