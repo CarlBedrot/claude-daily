@@ -1,0 +1,247 @@
+{
+  "date": "2026-11-29",
+  "generated_at": "2026-11-29T18:01:23.228400Z",
+  "kind": "ai",
+  "digest": {
+    "lead": "Claude Code can now load skills straight from MCP servers, and plugin marketplaces set in managed settings are about to start auto-updating by default.",
+    "themes": [
+      "Skills & plugins",
+      "Securing coding agents",
+      "Model retirements"
+    ],
+    "summary": "Anthropic also published an enterprise guide to securing coding agents, and Claude Opus 4.5 is set to retire from the Claude API on January 22, 2027. This edition covers the past week, as the briefing restarts after a pause."
+  },
+  "tabs": {
+    "claude_code": {
+      "label": "Claude Code",
+      "stories": [
+        {
+          "id": "claude-code-001",
+          "headline": "Claude Code can now load skills from MCP servers",
+          "summary": "The latest releases let an MCP server ship skills that appear in the / menu as server:skill, in beta [1]. Alongside it come a new hook for vetting skills as they load [1], optional plugin dependencies [2], and scheduled tasks and /loop that can now run for up to 30 days [3].",
+          "key_points": [
+            "Skills from MCP servers show up as `server:skill` in the `/` menu; your other skills keep their names [1]",
+            "A new `PreSkillShellCommand` hook event can refuse a skill or command's inline shell commands as it loads [1]",
+            "Plugin manifests accept `optionalDependencies`: plugins that install alongside yours but can be disabled or removed on their own [2]",
+            "Recurring scheduled tasks and `/loop` now run up to 30 days instead of 7 while their session keeps running [3]",
+            "Plugin marketplaces listed in managed `extraKnownMarketplaces` will auto-update by default in a release on or after November 30; set `\"autoUpdate\": false` on an entry to opt out [2]",
+            "Code Mode now works in terminal sessions on Amazon Bedrock, Google Cloud's Agent Platform, Microsoft Foundry and Claude Platform on AWS [2]"
+          ],
+          "impact": "Teams that distribute tooling through MCP servers or managed plugin marketplaces should check this week's changes: skills can now travel with an MCP server, and managed marketplaces will start updating themselves unless you opt out.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code 2.1.332 changelog",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21332",
+              "published_at": "2026-11-25T00:00:00.000Z"
+            },
+            {
+              "type": "blog",
+              "title": "Claude Code 2.1.331 changelog",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21331",
+              "published_at": "2026-11-23T00:00:00.000Z"
+            },
+            {
+              "type": "blog",
+              "title": "Claude Code 2.1.330 changelog",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21330",
+              "published_at": "2026-11-20T00:00:00.000Z"
+            },
+            {
+              "type": "blog",
+              "title": "Claude Code changelog",
+              "url": "https://code.claude.com/docs/en/changelog",
+              "published_at": "2026-11-25T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-code-002",
+          "headline": "Anthropic publishes a guide to securing coding agents at scale",
+          "summary": "A new guide for security and technical leaders sets out how to scope and bound the risk of running Claude Code across an organization [1]. It names prompt injection and privilege abuse as the main risks and argues for layered controls: checked permissions, bounded environments, and external checks on what goes in and comes out [1].",
+          "key_points": [
+            "Six questions to ask of any coding agent before calling it enterprise-ready, such as whether actions are inspected outside the model before they run [1]",
+            "Recommends bounding the blast radius with kernel-level sandboxing or an isolated VM per session, plus network egress allowlisting [1]",
+            "Written for Claude Team and Enterprise plans; the same local controls apply through AWS, Google Cloud or Azure [1]"
+          ],
+          "impact": "Useful for anyone who has to sign off on Claude Code for a team: it gives a concrete checklist instead of relying on instructions in a system prompt.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "The enterprise guide to securing coding agents",
+              "url": "https://claude.com/resources/articles/enterprise-guide-to-securing-coding-agents",
+              "published_at": "2026-11-23T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "claude_ai": {
+      "label": "Claude.ai",
+      "stories": [
+        {
+          "id": "claude-ai-001",
+          "headline": "Claude Opus 4.5 will retire from the Claude API on January 22, 2027",
+          "summary": "Anthropic has announced the deprecation of Claude Opus 4.5 (`claude-opus-4-5-20251101` and `claude-opus-4-5`), with retirement on the Claude API scheduled for January 22, 2027 [1]. Anthropic recommends migrating to Claude Opus 5.5 [1].",
+          "impact": "Anyone still pinning Opus 4.5 in scripts, agents or Claude Code settings has under two months to move.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Platform release notes, November 23, 2026",
+              "url": "https://platform.claude.com/docs/en/release-notes/overview",
+              "published_at": "2026-11-23T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-ai-002",
+          "headline": "Enterprise Frontier Safeguards launch in beta",
+          "summary": "Enterprise Frontier Safeguards (EFS) are now in beta on Claude Platform, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed) [1]. EFS brings Zero Data Retention to eligible organizations using Claude's most capable models, and organization webhooks gain events for failures in customer-owned storage [1].",
+          "impact": "Relevant for enterprises that need zero data retention on the newest models.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Platform release notes, November 23, 2026",
+              "url": "https://platform.claude.com/docs/en/release-notes/overview",
+              "published_at": "2026-11-23T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "community": {
+      "label": "Community",
+      "stories": []
+    },
+    "tips": {
+      "label": "Tips",
+      "stories": [
+        {
+          "id": "tip-2026-04-28-1",
+          "headline": "Use `alwaysLoad: true` in MCP server config to skip tool-search deferral",
+          "summary": "By default, Claude Code defers loading some MCP tools until they're needed. Setting `alwaysLoad: true` in your MCP server configuration ensures all tools from that server are immediately available without waiting for tool search to activate them.",
+          "actionable_steps": [
+            "Open your MCP server configuration file",
+            "Add `\"alwaysLoad\": true` to the server config object",
+            "Restart Claude Code to apply the changes"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.121",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21121",
+              "published_at": "2026-04-28T07:44:25.570Z"
+            }
+          ],
+          "created_at": "2026-04-28T07:44:45.297Z"
+        },
+        {
+          "id": "tip-2026-04-28-2",
+          "headline": "Use `claude plugin prune` to clean up orphaned plugin dependencies",
+          "summary": "Auto-installed plugin dependencies can accumulate over time, taking up disk space. The prune command removes dependencies that are no longer needed by any installed plugins.",
+          "actionable_steps": [
+            "Run `claude plugin prune` in your terminal",
+            "Alternatively, use `claude plugin uninstall --prune [plugin-name]` to uninstall a plugin and clean up its dependencies in one step"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 2,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.120",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21120",
+              "published_at": "2026-04-28T07:44:25.570Z"
+            }
+          ],
+          "created_at": "2026-04-28T07:44:45.297Z"
+        },
+        {
+          "id": "tip-2026-04-29-1",
+          "headline": "Set ANTHROPIC_BEDROCK_SERVICE_TIER to control AWS Bedrock performance",
+          "summary": "You can now configure which AWS Bedrock service tier Claude Code uses by setting an environment variable. This lets you choose between default performance, flexible pricing, or priority processing depending on your needs.",
+          "actionable_steps": [
+            "Set the environment variable ANTHROPIC_BEDROCK_SERVICE_TIER to one of: 'default', 'flex', or 'priority'",
+            "Restart Claude Code to apply the new service tier setting",
+            "Verify the tier is active by checking that requests include the X-Amzn-Bedrock-Service-Tier header"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.122",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21122",
+              "published_at": "2026-04-29T07:40:05.702Z"
+            }
+          ],
+          "created_at": "2026-04-29T07:40:17.675Z"
+        },
+        {
+          "id": "tip-2026-05-28-3",
+          "headline": "Organize project rules using .claude/rules/ directory structure",
+          "summary": "The .claude/rules/ directory lets you break down complex project instructions into organized, manageable files. This makes it easier to maintain large codebases and share specific rules across multiple projects.",
+          "actionable_steps": [
+            "Create a .claude/rules/ directory in your project root",
+            "Split your CLAUDE.md instructions into focused rule files (e.g., coding-style.md, testing.md)",
+            "Use symlinks to share common rules across multiple projects",
+            "Reference rule files from your main CLAUDE.md using import statements"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 15,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code Docs: Ide Integrations",
+              "url": "https://docs.anthropic.com/en/docs/claude-code/ide-integrations",
+              "published_at": "2026-05-28T08:16:10.322Z"
+            }
+          ],
+          "created_at": "2026-05-28T08:16:26.129Z"
+        },
+        {
+          "id": "tip-2026-07-17-2",
+          "headline": "Configure WebSearch and subagent spawn limits to prevent runaway loops",
+          "summary": "Claude Code now enforces a default session-wide cap of 200 WebSearch calls and 200 subagent spawns to stop infinite search or delegation loops from burning resources. Both limits are tunable via environment variables, so you can raise or lower them based on your workflow's needs.",
+          "actionable_steps": [
+            "Set `CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION` to adjust the WebSearch call limit from the default of 200",
+            "Set `CLAUDE_CODE_MAX_SUBAGENTS_PER_SESSION` to adjust the subagent spawn limit from the default of 200",
+            "Run `/clear` to reset the subagent spawn budget within a session"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.211",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21211",
+              "published_at": "2026-07-17T09:01:27.993Z"
+            }
+          ],
+          "created_at": "2026-07-17T09:01:49.469Z"
+        }
+      ]
+    }
+  }
+}
