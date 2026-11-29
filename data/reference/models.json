@@ -1,0 +1,111 @@
+{
+  "verified_at": "2026-11-29",
+  "source": "https://platform.claude.com/docs/en/about-claude/models/overview",
+  "pricing_note": "Base price per million tokens on the Claude API. Batch requests are 50% off and prompt cache reads cost a fraction of the input price. Haiku 5.5 prices apply to prompts up to 100K tokens.",
+  "models": [
+    {
+      "id": "claude-fable-5-2",
+      "name": "Claude Fable 5.2",
+      "family": "fable",
+      "alias": "fable",
+      "tagline": "For demanding reasoning and long-horizon agentic work",
+      "pick_when": "Your hardest and longest-running tasks, or when Opus at higher effort still falls short.",
+      "input_price": "$8",
+      "output_price": "$40",
+      "context": "1M",
+      "max_output": "128K",
+      "latency": "Moderate",
+      "default_effort": "high",
+      "thinking": "Adaptive (always on)",
+      "fast_mode": "$16 / $80",
+      "doc_url": "https://platform.claude.com/docs/en/models/fable-5-2/overview"
+    },
+    {
+      "id": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "family": "opus",
+      "alias": "opus",
+      "tagline": "For long-running agentic coding and knowledge work",
+      "pick_when": "The recommended starting point for most workloads, and for complex reasoning in Claude Code.",
+      "input_price": "$4",
+      "output_price": "$20",
+      "context": "1M",
+      "max_output": "128K",
+      "latency": "Moderate",
+      "default_effort": "medium",
+      "thinking": "Adaptive (always on)",
+      "fast_mode": "$8 / $40",
+      "doc_url": "https://platform.claude.com/docs/en/models/opus-5-5/overview"
+    },
+    {
+      "id": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "family": "sonnet",
+      "alias": "sonnet",
+      "tagline": "The best combination of speed and intelligence",
+      "pick_when": "Daily coding tasks where you want quick turns at a lower price.",
+      "input_price": "$2",
+      "output_price": "$10",
+      "context": "1M",
+      "max_output": "128K",
+      "latency": "Fast",
+      "default_effort": "high",
+      "thinking": "Adaptive",
+      "doc_url": "https://platform.claude.com/docs/en/models/sonnet-5-5/overview"
+    },
+    {
+      "id": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "family": "haiku",
+      "alias": "haiku",
+      "tagline": "For high-volume, latency-sensitive tasks",
+      "pick_when": "Simple tasks, classification, extraction, routing, and cheap subagents.",
+      "input_price": "From $0.10",
+      "output_price": "From $0.50",
+      "context": "1M",
+      "max_output": "128K",
+      "latency": "Fastest",
+      "default_effort": "medium",
+      "thinking": "Adaptive",
+      "doc_url": "https://platform.claude.com/docs/en/models/haiku-5-5/overview"
+    }
+  ],
+  "earlier": [
+    { "name": "Claude Fable 5.1", "id": "claude-fable-5-1", "context": "1M", "price": "$10 / $50" },
+    { "name": "Claude Fable 5", "id": "claude-fable-5", "context": "1M", "price": "$10 / $50" },
+    { "name": "Claude Opus 5", "id": "claude-opus-5", "context": "1M", "price": "$5 / $25" },
+    { "name": "Claude Opus 4.8", "id": "claude-opus-4-8", "context": "1M", "price": "$5 / $25" },
+    { "name": "Claude Opus 4.7", "id": "claude-opus-4-7", "context": "1M", "price": "$5 / $25" },
+    { "name": "Claude Opus 4.6", "id": "claude-opus-4-6", "context": "1M", "price": "$5 / $25" },
+    { "name": "Claude Sonnet 5", "id": "claude-sonnet-5", "context": "1M", "price": "$2 / $10" },
+    { "name": "Claude Sonnet 4.6", "id": "claude-sonnet-4-6", "context": "1M", "price": "$3 / $15" },
+    { "name": "Claude Haiku 4.5", "id": "claude-haiku-4-5", "context": "200K", "price": "$1 / $5" }
+  ],
+  "aliases": [
+    { "alias": "default", "behavior": "Clears any model override and reverts to the runtime default for your account." },
+    { "alias": "best", "behavior": "Uses the same model as opus." },
+    { "alias": "fable", "behavior": "The Fable model for your provider, for your hardest and longest-running tasks." },
+    { "alias": "opus", "behavior": "The latest Opus model, for complex reasoning tasks." },
+    { "alias": "sonnet", "behavior": "The latest Sonnet model, for daily coding tasks." },
+    { "alias": "haiku", "behavior": "The fast and efficient Haiku model, for simple tasks." },
+    { "alias": "opusplan", "behavior": "Uses opus during plan mode, then switches to sonnet for execution." }
+  ],
+  "alias_note": "On the Anthropic API the opus, sonnet, and haiku aliases resolve to Opus 5.5, Sonnet 5.5, and Haiku 5.5. Some cloud providers resolve them to earlier versions. Pin an exact version with the full model ID.",
+  "alias_doc_url": "https://code.claude.com/docs/en/model-config",
+  "switching": [
+    { "how": "/model <alias|name>", "when": "During a session. Bare /model opens the picker." },
+    { "how": "claude --model <alias|name>", "when": "At startup." },
+    { "how": "ANTHROPIC_MODEL=<alias|name>", "when": "As an environment variable." },
+    { "how": "Option+P / Alt+P", "when": "Keyboard shortcut, without clearing your prompt." }
+  ],
+  "effort": [
+    { "level": "low", "use": "Quick exchanges where you review each result: brainstorming, a first sketch, a rename." },
+    { "level": "medium", "use": "Day-to-day engineering work with a clear scope, such as implementing a feature. The Claude Code default on Fable 5.2, Opus 5.5, Sonnet 5.5, and Haiku 5.5." },
+    { "level": "high", "use": "Work where verification matters or edge cases are likely, such as fixing a bug in an existing codebase." },
+    { "level": "xhigh", "use": "Deeper reasoning at higher token spend." },
+    { "level": "max", "use": "Hard problems you want Claude to work through without you. Can show diminishing returns and overthink, so test before adopting it broadly." }
+  ],
+  "effort_note": "Set it with /effort, or with the arrow keys in the /model picker. The default effort column above is the Claude API default; Claude Code sets its own default per model.",
+  "fast_mode_note": "Fast mode runs the same model up to 2.5x faster at a higher price per token. Toggle it with /fast. On the Anthropic API it is available on Fable 5.2 and Opus 5.5, not on Sonnet or Haiku.",
+  "fast_mode_doc_url": "https://code.claude.com/docs/en/fast-mode"
+}

@@ -22,7 +22,7 @@ export function CatchUpBanner({
   if (missedDates.length === 0) return null;
 
   return (
-    <div className="max-w-3xl mx-auto px-4 pt-3 pb-1">
+    <div className="pb-4">
       <div className="bg-claude-orange/5 border border-claude-orange/20 rounded-lg px-4 py-3">
         <div className="flex items-start justify-between gap-2">
           <p className="text-sm font-medium text-charcoal">
