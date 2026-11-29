@@ -29,19 +29,19 @@ export async function fetchClaudeCodeChangelog(): Promise<RawItem[]> {
       const content = text.slice(section.start, nextStart).trim();
 
       // Extract bullet points from the section
-      const highlights = content
+      const bullets = content
         .split("\n")
         .filter((line) => line.startsWith("- ") || line.startsWith("* "))
-        .map((line) => line.replace(/^[-*] /, "").trim())
-        .slice(0, 5)
-        .join(". ");
+        .map((line) => line.replace(/^[-*] /, "").trim());
+      const highlights = bullets.slice(0, 5).join(". ");
 
       items.push({
         title: `Claude Code v${section.version}`,
         url: `https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#${section.version.replace(/\./g, "")}`,
         content: highlights || `Claude Code version ${section.version} release`,
-        source_type: "blog",
+        source_type: "changelog",
         published_at: new Date().toISOString(),
+        metadata: { version: section.version, bullets },
       });
     }
 

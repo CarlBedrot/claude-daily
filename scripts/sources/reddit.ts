@@ -3,6 +3,8 @@ import { getRedditOAuthToken, fetchRedditUrl } from "./reddit-auth";
 
 const SUBREDDIT_FEEDS = [
   "/r/ClaudeAI/new?limit=50",
+  // Upvoted posts: "new" alone is mostly score-1 posts, too noisy to rank.
+  "/r/ClaudeAI/top?t=day&limit=25",
   "/r/anthropic/new?limit=25",
 ];
 
