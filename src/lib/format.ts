@@ -23,3 +23,22 @@ export function extractDomain(url: string): string {
 export function faviconUrl(domain: string): string {
   return `https://www.google.com/s2/favicons?sz=32&domain=${domain}`;
 }
+
+// Digest text cites stories as "[claude-code-001]". Those ids mean nothing to
+// a reader, so drop them (and the space before them) for display.
+export function stripStoryRefs(text: string): string {
+  return text.replace(/\s*\[[a-z]+(?:-[a-z]+)*-\d+\]/g, "");
+}
+
+export function formatLongDate(date: string): string {
+  return new Date(date + "T00:00:00").toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+  });
+}
+
+export function daysSince(date: string): number {
+  const then = new Date(date + "T00:00:00Z").getTime();
+  return Math.floor((Date.now() - then) / 86_400_000);
+}

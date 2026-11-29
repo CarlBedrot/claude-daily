@@ -1,39 +1,37 @@
 import { Digest } from "@/types/daily";
+import { stripStoryRefs } from "@/lib/format";
 
 type DigestBannerProps = { digest: string | Digest };
 
 export function DigestBanner({ digest }: DigestBannerProps) {
-  if (typeof digest === "string") {
-    return (
-      <div className="max-w-3xl mx-auto px-4 pt-4 pb-2">
-        <p className="text-base text-charcoal leading-relaxed font-serif border-l-2 border-claude-orange pl-4">
-          {digest}
-        </p>
-      </div>
-    );
-  }
+  const lead = stripStoryRefs(
+    typeof digest === "string" ? digest : digest.lead,
+  );
+  const themes = typeof digest === "string" ? [] : digest.themes;
+  const summary =
+    typeof digest === "string" ? "" : stripStoryRefs(digest.summary ?? "");
 
   return (
-    <div className="max-w-3xl mx-auto px-4 pt-4 pb-2 space-y-2">
-      <p className="text-base text-charcoal leading-relaxed font-serif font-medium border-l-2 border-claude-orange pl-4">
-        {digest.lead}
+    <div className="card p-5 sm:p-6">
+      <p className="text-pretty font-serif text-lg leading-snug sm:text-xl">
+        {lead}
       </p>
-      {digest.themes.length > 0 && (
-        <div className="flex gap-2 pl-4">
-          {digest.themes.map((theme) => (
+      {summary && (
+        <p className="mt-3 text-sm leading-relaxed text-gray-secondary">
+          {summary}
+        </p>
+      )}
+      {themes.length > 0 && (
+        <div className="mt-4 flex flex-wrap gap-2">
+          {themes.map((theme) => (
             <span
               key={theme}
-              className="text-xs px-2.5 py-0.5 rounded-full bg-claude-orange/10 text-claude-orange font-medium"
+              className="rounded-full bg-claude-orange/10 px-2.5 py-0.5 text-xs font-medium text-claude-orange"
             >
               {theme}
             </span>
           ))}
         </div>
-      )}
-      {digest.summary && (
-        <p className="text-sm text-gray-secondary leading-relaxed pl-4">
-          {digest.summary}
-        </p>
       )}
     </div>
   );

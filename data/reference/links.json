@@ -1,0 +1,91 @@
+{
+  "verified_at": "2026-11-29",
+  "groups": [
+    {
+      "id": "start",
+      "title": "Start here",
+      "links": [
+        { "title": "Claude Code docs", "url": "https://code.claude.com/docs/en/overview", "description": "The official documentation: install, configure, extend.", "featured": true },
+        { "title": "Quickstart", "url": "https://code.claude.com/docs/en/quickstart", "description": "Install, sign in, and make your first code change." },
+        { "title": "Best practices", "url": "https://code.claude.com/docs/en/best-practices", "description": "Tell Claude what it can't see, give it a check to run, enforce the rules that can't have exceptions.", "featured": true },
+        { "title": "Common workflows", "url": "https://code.claude.com/docs/en/common-workflows", "description": "Step-by-step guides for exploring code, fixing bugs, refactoring, and testing." },
+        { "title": "Prompt library", "url": "https://code.claude.com/docs/en/prompt-library", "description": "Copy-paste prompts for Claude Code, tagged by task and role." },
+        { "title": "Claude Code product page", "url": "https://claude.com/product/claude-code", "description": "Overview, plans, and download links." }
+      ]
+    },
+    {
+      "id": "updates",
+      "title": "What's new",
+      "links": [
+        { "title": "Claude Code changelog", "url": "https://code.claude.com/docs/en/changelog", "description": "Release notes by version: features, improvements, fixes.", "featured": true },
+        { "title": "Anthropic news", "url": "https://www.anthropic.com/news", "description": "Company announcements and model launches." },
+        { "title": "Claude blog", "url": "https://claude.com/blog", "description": "Product updates and how-tos from the Claude team." },
+        { "title": "Anthropic engineering blog", "url": "https://www.anthropic.com/engineering", "description": "Deep dives on building agents, tools, and evals.", "featured": true },
+        { "title": "Claude Platform release notes", "url": "https://platform.claude.com/docs/en/release-notes/overview", "description": "API and platform changes." },
+        { "title": "Status", "url": "https://status.claude.com", "description": "Live service status and incident history." }
+      ]
+    },
+    {
+      "id": "extend",
+      "title": "Skills, plugins, and MCP",
+      "links": [
+        { "title": "Extend Claude Code", "url": "https://code.claude.com/docs/en/features-overview", "description": "When to use CLAUDE.md, skills, subagents, hooks, MCP, and plugins.", "featured": true },
+        { "title": "Skills guide", "url": "https://code.claude.com/docs/en/skills", "description": "Create, manage, and share skills, including the bundled ones." },
+        { "title": "anthropics/skills", "url": "https://github.com/anthropics/skills", "description": "Anthropic's public repository of example skills." },
+        { "title": "Plugin marketplace", "url": "https://claude.com/marketplace/plugins", "description": "Browse plugins and connectors for Claude." },
+        { "title": "Official plugin marketplace repo", "url": "https://github.com/anthropics/claude-plugins-official", "description": "The marketplace Claude Code installs from by default." },
+        { "title": "Community plugin marketplace repo", "url": "https://github.com/anthropics/claude-plugins-community", "description": "Community-submitted plugins." },
+        { "title": "MCP in Claude Code", "url": "https://code.claude.com/docs/en/mcp", "description": "Connect Claude Code to your tools with the Model Context Protocol." },
+        { "title": "Model Context Protocol", "url": "https://modelcontextprotocol.io", "description": "The protocol's own site: spec, SDKs, and servers." },
+        { "title": "Hooks reference", "url": "https://code.claude.com/docs/en/hooks", "description": "Every hook event, its input, and what it can block." }
+      ]
+    },
+    {
+      "id": "reference",
+      "title": "Reference",
+      "links": [
+        { "title": "Commands", "url": "https://code.claude.com/docs/en/commands", "description": "Every built-in command and bundled skill." },
+        { "title": "CLI reference", "url": "https://code.claude.com/docs/en/cli-reference", "description": "All claude subcommands and flags." },
+        { "title": "Interactive mode", "url": "https://code.claude.com/docs/en/interactive-mode", "description": "Keyboard shortcuts, input modes, and vim mode." },
+        { "title": "Settings", "url": "https://code.claude.com/docs/en/settings", "description": "settings.json files, scopes, and precedence." },
+        { "title": "Model configuration", "url": "https://code.claude.com/docs/en/model-config", "description": "Aliases, effort levels, and how to pin versions." },
+        { "title": "Glossary", "url": "https://code.claude.com/docs/en/glossary", "description": "Definitions for Claude Code terminology." },
+        { "title": "Troubleshooting", "url": "https://code.claude.com/docs/en/troubleshooting", "description": "Fix hangs, high memory use, and search problems." }
+      ]
+    },
+    {
+      "id": "models",
+      "title": "Models and pricing",
+      "links": [
+        { "title": "Models overview", "url": "https://platform.claude.com/docs/en/about-claude/models/overview", "description": "The current lineup with IDs, limits, and prices.", "featured": true },
+        { "title": "Choosing a model", "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model", "description": "Anthropic's guidance on which model fits which job." },
+        { "title": "API pricing", "url": "https://platform.claude.com/docs/en/about-claude/pricing", "description": "Per-token prices, caching, batch, and long context." },
+        { "title": "Plans and pricing", "url": "https://claude.com/pricing", "description": "Subscription plans that include Claude Code." },
+        { "title": "Model deprecations", "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations", "description": "Retirement dates for older models." },
+        { "title": "Claude Code costs", "url": "https://code.claude.com/docs/en/costs", "description": "Track and reduce what your sessions cost." }
+      ]
+    },
+    {
+      "id": "build",
+      "title": "Build with Claude",
+      "links": [
+        { "title": "Agent SDK", "url": "https://code.claude.com/docs/en/agent-sdk/overview", "description": "The Claude Code harness as a Python and TypeScript library." },
+        { "title": "Claude Platform docs", "url": "https://platform.claude.com/docs/en/get-started", "description": "API documentation for building on Claude." },
+        { "title": "Agent Skills on the API", "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview", "description": "How skills work outside Claude Code." },
+        { "title": "Prompt engineering", "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview", "description": "Anthropic's guide to writing prompts that work." },
+        { "title": "Cookbook", "url": "https://platform.claude.com/cookbook", "description": "Runnable recipes and example code." },
+        { "title": "GitHub Actions", "url": "https://code.claude.com/docs/en/github-actions", "description": "Run Claude Code in CI and respond to @claude mentions." }
+      ]
+    },
+    {
+      "id": "community",
+      "title": "Community and help",
+      "links": [
+        { "title": "anthropics/claude-code", "url": "https://github.com/anthropics/claude-code", "description": "Issues, discussions, and the changelog source." },
+        { "title": "r/ClaudeAI", "url": "https://www.reddit.com/r/ClaudeAI/", "description": "The largest community forum for Claude users." },
+        { "title": "Help center", "url": "https://support.claude.com", "description": "Account, billing, and product support articles." },
+        { "title": "Anthropic Academy", "url": "https://academy.claude.com", "description": "Courses and tutorials from Anthropic." }
+      ]
+    }
+  ]
+}

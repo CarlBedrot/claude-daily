@@ -25,7 +25,20 @@ export function FootnoteText({ text, sources, className }: FootnoteTextProps) {
             <FootnoteMarker key={i} index={sourceIndex + 1} source={source} />
           );
         }
-        return <span key={i}>{part}</span>;
+        // The summarizer writes `inline code` in backticks.
+        return (
+          <span key={i}>
+            {part.split(/`([^`]+)`/g).map((chunk, j) =>
+              j % 2 === 1 ? (
+                <code key={j} className="code-chip">
+                  {chunk}
+                </code>
+              ) : (
+                chunk
+              ),
+            )}
+          </span>
+        );
       })}
     </span>
   );

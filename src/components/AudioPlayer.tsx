@@ -89,13 +89,13 @@ export function AudioPlayer({ audioUrl }: AudioPlayerProps) {
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
 
   return (
-    <div className="max-w-3xl mx-auto px-4 pt-3 pb-1">
+    <div className="pt-4">
       <div className="flex items-center gap-3 bg-cream-dark/50 rounded-lg px-4 py-3">
         <audio ref={audioRef} src={audioUrl} preload="metadata" />
 
         <button
           onClick={togglePlay}
-          className="shrink-0 w-9 h-9 rounded-full bg-claude-orange text-white flex items-center justify-center hover:bg-claude-orange-hover transition-colors cursor-pointer"
+          className="shrink-0 w-9 h-9 rounded-full bg-claude-orange text-cream flex items-center justify-center hover:bg-claude-orange-hover transition-colors cursor-pointer"
           aria-label={playing ? "Pause" : "Play"}
         >
           {playing ? <PauseIcon /> : <PlayIcon />}
