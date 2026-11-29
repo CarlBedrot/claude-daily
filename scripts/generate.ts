@@ -1,5 +1,6 @@
 import { fetchAllSources } from "./sources/fetch-all";
 import { summarize } from "./summarize";
+import { buildFeedBriefing } from "./build-feed";
 import { fetchTipSources, getExistingSourceUrls } from "./sources/tip-registry";
 import { summarizeTips } from "./summarize-tips";
 import { generateDailyAudio } from "./generate-audio";
@@ -10,6 +11,15 @@ import fs from "fs";
 import path from "path";
 
 const DAILY_TIP_COUNT = 5;
+
+// "ai": summarize with Claude (needs API credits). "feed": headlines and
+// links straight from the sources, no model calls, no cost.
+const NEWS_MODE =
+  process.env.NEWS_MODE === "ai" || process.env.NEWS_MODE === "feed"
+    ? process.env.NEWS_MODE
+    : process.env.ANTHROPIC_API_KEY
+      ? "ai"
+      : "feed";
 
 const TIP_KEYWORDS =
   /\b(tip|trick|workflow|how\s+i|how\s+to|setup|config|my\s+approach|claude\.md|til\b|psa\b|pro\s+tip|technique|hack|mcp|hooks|memory)/i;
@@ -34,6 +44,7 @@ function filterTipCandidates(
 }
 
 async function main() {
+  console.log(`News mode: ${NEWS_MODE}`);
   console.log("Fetching sources...");
 
   const {
@@ -77,6 +88,21 @@ async function main() {
       },
     };
     writeOutput(dateStr, placeholder);
+    return;
+  }
+
+  if (NEWS_MODE === "feed") {
+    const briefing = buildFeedBriefing(filtered);
+    // Tips come from the archive only: extracting new ones needs Claude.
+    briefing.tabs.tips = {
+      label: "Tips",
+      stories: selectDailyTips([], DAILY_TIP_COUNT),
+    };
+    for (const [key, tab] of Object.entries(briefing.tabs)) {
+      console.log(`  ${key}: ${tab.stories.length} stories`);
+    }
+    writeOutput(briefing.date, briefing);
+    console.log("Done (feed mode, no model calls).");
     return;
   }
 

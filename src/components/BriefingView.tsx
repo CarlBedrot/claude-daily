@@ -172,6 +172,12 @@ export function BriefingView({ briefing, availableDates }: BriefingViewProps) {
           <h1 className="mt-2 font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
             {formatLongDate(briefing.date)}
           </h1>
+          {briefing.kind === "feed" && (
+            <p className="mt-2 text-sm text-gray-secondary">
+              Headlines straight from the changelog, Anthropic, Hacker News and
+              Reddit. No AI summaries.
+            </p>
+          )}
         </div>
         <div className="flex shrink-0 items-center gap-1.5 pb-1">
           <button

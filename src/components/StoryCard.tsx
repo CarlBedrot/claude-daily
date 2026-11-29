@@ -5,7 +5,7 @@ import { Story, SourceType } from "@/types/daily";
 import { SourceList } from "./SourceList";
 import { FootnoteText } from "./FootnoteText";
 import { StoryAudioButton } from "./StoryAudioButton";
-import { timeAgo } from "@/lib/format";
+import { extractDomain, timeAgo } from "@/lib/format";
 
 const SOURCE_LABELS: Record<SourceType, string> = {
   blog: "Blog",
@@ -96,9 +96,11 @@ export function StoryCard({
 
       {expanded && (
         <div className="pb-6">
-          <p className="leading-relaxed text-gray-secondary">
-            <FootnoteText text={story.summary} sources={story.sources} />
-          </p>
+          {story.summary && (
+            <p className="leading-relaxed text-gray-secondary">
+              <FootnoteText text={story.summary} sources={story.sources} />
+            </p>
+          )}
 
           {story.key_points && story.key_points.length > 0 && (
             <ul className="mt-4 space-y-2">
@@ -122,6 +124,19 @@ export function StoryCard({
               <p className="kicker text-claude-orange">Why this matters</p>
               <p className="mt-1 text-[15px] leading-relaxed">{story.impact}</p>
             </div>
+          )}
+
+          {story.sources[0] && (
+            <a
+              href={story.sources[0].url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`inline-block text-sm font-medium text-claude-orange hover:text-claude-orange-hover ${
+                story.summary || story.key_points?.length ? "mt-4" : ""
+              }`}
+            >
+              Read on {extractDomain(story.sources[0].url)} ↗
+            </a>
           )}
 
           <div className="mt-3 flex items-center justify-between">

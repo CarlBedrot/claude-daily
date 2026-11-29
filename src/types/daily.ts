@@ -43,6 +43,9 @@ export type Digest = {
 export type DailyBriefing = {
   date: string;
   generated_at: string;
+  // "feed": headlines straight from the sources, no AI summary or digest.
+  // Absent on older files, which were all AI-written.
+  kind?: "ai" | "feed";
   digest?: string | Digest;
   tabs: Record<TabKey, Tab>;
   audio_url?: string;

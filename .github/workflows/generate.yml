@@ -25,6 +25,10 @@ jobs:
       - name: Generate briefing
         run: npm run generate
         env:
+          # "feed" builds the briefing from source headlines with no model
+          # calls (free). Set to "ai" to summarize with Claude; that needs
+          # Anthropic API credits.
+          NEWS_MODE: feed
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
           REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
@@ -46,7 +50,11 @@ jobs:
             git push
           fi
 
+      # This workflow is the only thing that deploys the site, so deploy even
+      # when generation fails: site changes merged to main still go live.
+      # The run is still marked failed, so the problem stays visible.
       - name: Deploy to Vercel
+        if: ${{ !cancelled() }}
         run: npx vercel --prod --yes
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}

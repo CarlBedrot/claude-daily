@@ -2,7 +2,7 @@
 
 A one-stop hub for Claude Code. Two halves:
 
-- **Daily briefing** (AI-generated): fetches news from multiple sources, summarizes with Claude, outputs JSON data files.
+- **Daily briefing**: fetches news from multiple sources and outputs JSON data files. Two modes (`NEWS_MODE`): `feed` (default in CI, free) builds it from source headlines with no model calls; `ai` summarizes with Claude and needs Anthropic API credits.
 - **Reference** (hand-curated): a guide to Claude Code concepts, commands and shortcuts, the current models, and official links, stored in `data/reference/`.
 
 A Next.js frontend serves both.
@@ -30,7 +30,8 @@ npm run check-links  # Verify every URL in data/reference/ still resolves
 
 ```
 scripts/          Generation pipeline (runs via GitHub Action or locally)
-  generate.ts       Main entry: fetch -> filter -> summarize -> audio -> write JSON
+  generate.ts       Main entry: fetch -> filter -> summarize (ai) or build-feed (feed) -> audio -> write JSON
+  build-feed.ts     Feed mode: ranks raw items into tabs, merges changelog versions into one story
   summarize.ts      Claude API call for news categorization + summarization
   summarize-tips.ts Claude API call for extracting actionable tips
   generate-audio.ts Claude script generation + ElevenLabs TTS
@@ -123,8 +124,11 @@ There is no database. JSON files committed to the repo are the data layer.
 
 ## Environment Variables
 
+Generation mode:
+- `NEWS_MODE` -- `feed` or `ai`. Set to `feed` in the workflow. If unset, `ai` when `ANTHROPIC_API_KEY` exists, else `feed`.
+
 Required for generation (set in GitHub Actions secrets):
-- `ANTHROPIC_API_KEY` -- Claude API for summarization
+- `ANTHROPIC_API_KEY` -- Claude API for summarization (ai mode only; tips extraction and audio also need it)
 - `REDDIT_CLIENT_ID` / `REDDIT_CLIENT_SECRET` -- Reddit OAuth
 - `TWITTER_BEARER_TOKEN` -- Twitter/X API
 
@@ -140,7 +144,7 @@ No `.env.example` exists. All env vars are documented in `.github/workflows/gene
 
 ## Deployment
 
-- **Hosting:** Vercel with auto-deploy
+- **Hosting:** Vercel. There is no git auto-deploy: the site is deployed only by the last step of the workflow, which runs even if generation fails
 - **CI:** GitHub Actions workflow (`.github/workflows/generate.yml`)
   - Runs daily at 07:00 UTC via cron + manual `workflow_dispatch`
   - Fetches sources, generates briefing, commits `data/` to main, deploys to Vercel
@@ -169,7 +173,8 @@ No `.env.example` exists. All env vars are documented in `.github/workflows/gene
 - **Keyboard navigation:** Cmd/Ctrl+K opens search everywhere. On `/news`: arrow left/right for date navigation, 1-3 for section switching.
 - **Tips live at `/tips`:** the pipeline still writes a `tips` tab into each daily file (the home page uses its first entry as tip of the day), but `/news` only shows the three news sections.
 - **Legacy URLs:** `/?date=YYYY-MM-DD` redirects to `/news?date=...`.
-- **Version-release fatigue:** the summarization prompt merges all changelog/release items into at most one story a day and ranks actionable stories first.
+- **Version-release fatigue:** in both modes, all changelog versions become at most one story a day, headlined by what was added; fix-only releases produce none. In ai mode the prompt also ranks actionable stories first.
+- **Feed mode:** `kind: "feed"` on the briefing. No digest, summaries are source snippets (often empty), tips come only from the archive, no audio. `/news` labels it.
 - **Error handling in generation:** Source fetch failures are non-fatal (individual sources skip gracefully). Audio generation failure is non-fatal. Zero items produces a placeholder briefing.
 
 ## Common Tasks
