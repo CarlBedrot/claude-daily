@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-01",
+  "generated_at": "2026-12-01T05:48:57.282498Z",
+  "kind": "ai",
+  "digest": {
+    "lead": "`/code-review` now follows a REVIEW.md in your repository, and Claude Sonnet 4.5 has been retired from the Claude API, so any code still pinned to it now gets errors.",
+    "themes": [
+      "Code review",
+      "Model retirements",
+      "Parallel work"
+    ],
+    "summary": "Claude projects, which split one conversation into parallel threads, are in beta on Team and Enterprise plans. Anthropic also detailed an 18-year-old firmware flaw that Claude helped find and patch."
+  },
+  "tabs": {
+    "claude_code": {
+      "label": "Claude Code",
+      "stories": [
+        {
+          "id": "claude-code-001",
+          "headline": "/code-review now follows your repository's REVIEW.md",
+          "summary": "The latest Claude Code release lets local reviews follow the review guidelines you keep in a root REVIEW.md on your default branch [1]. It also lets Claude stop one running agent of a workflow while the rest continue, and adds a large set of new capabilities for mods [1].",
+          "key_points": [
+            "`/code-review` reads the root REVIEW.md on your repository's default branch, so local reviews apply your team's own standards [1]",
+            "Claude can stop a single running agent in a dynamic workflow without stopping the others [1]",
+            "`/plugin` has a new Built-in tab listing built-in plugins by group, including the ones your organization's settings lock on or off [1]",
+            "Mods get many new APIs, among them reacting to `/resume`, `/clear`, `/branch` and `/rewind`, handling key presses, streaming HTTP responses, and state that survives compaction [1]"
+          ],
+          "impact": "If your team already writes down what a good review looks like, put it in REVIEW.md and Claude's local reviews will follow it.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code 2.1.333 changelog",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21333",
+              "published_at": "2026-11-30T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "claude_ai": {
+      "label": "Claude.ai",
+      "stories": [
+        {
+          "id": "claude-ai-001",
+          "headline": "Claude Sonnet 4.5 is retired from the Claude API, and Opus 4.8 loses fast mode",
+          "summary": "Requests to Claude Sonnet 4.5 (`claude-sonnet-4-5-20250929` and `claude-sonnet-4-5`) on the Claude API now return an error; Anthropic recommends Claude Sonnet 5.5 [1]. Fast mode for Claude Opus 4.8 is also gone: `speed: \"fast\"` on that model now errors, while the model itself stays available [1].",
+          "key_points": [
+            "To keep fast mode, move to Claude Opus 5.5 and keep `speed: \"fast\"`; to stay on Opus 4.8, remove `speed` from your requests [1]",
+            "Managed Agents that set fast mode on Opus 4.8 need an update, which creates a new agent version [1]"
+          ],
+          "impact": "Check scripts, agents and settings for these two model configurations: they fail now rather than degrade.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Platform release notes, November 30, 2026",
+              "url": "https://platform.claude.com/docs/en/release-notes/overview#november-30-2026",
+              "published_at": "2026-11-30T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-ai-002",
+          "headline": "Claude projects arrive in beta on Team and Enterprise plans",
+          "summary": "New Claude projects give you one conversation, the coordinator, where you describe the work and Claude splits it into threads that run in parallel [1]. Threads start from the project's instructions, cloud threads draw on its memory and keep working after you close your laptop, and each project opens from both the Chat and Code tabs [1].",
+          "key_points": [
+            "Existing projects become \"classic projects\" and keep working; upgrading one is optional and archives the original [1]",
+            "Available on the web and in the desktop and mobile apps [1]"
+          ],
+          "impact": "For Team and Enterprise members juggling several related chats or coding tasks, this turns them into one tracked piece of work.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude projects are now in beta on Team and Enterprise plans",
+              "url": "https://claude.com/resources/articles/claude-projects-beta-on-team-and-enterprise",
+              "published_at": "2026-11-30T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-ai-003",
+          "headline": "Claude helped find and patch an 18-year-old flaw in server firmware",
+          "summary": "Anthropic used an internal research model to find a remote code execution flaw in the network-boot driver of EDK II, the open-source code behind most server firmware, present since 2008 [1]. Claude also developed a patch that the team verified and shared; maintainers merged a refined version on October 15 [1].",
+          "impact": "A concrete example of AI-assisted review finding what years of audits and fuzzing missed, and of why defenders need to patch faster.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Finding and fixing an 18-year-old vulnerability in server firmware",
+              "url": "https://www.anthropic.com/research/server-firmware-vulnerability",
+              "published_at": "2026-11-30T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-ai-004",
+          "headline": "Claude Mythos 5.2 comes to AWS GovCloud for verified U.S. public sector defenders",
+          "summary": "Verified U.S. public sector security teams can now use Claude Mythos 5.2, Opus 5.5 and Sonnet 5.5 for cyber defense through Amazon Bedrock in AWS GovCloud (US) [1]. It is the first region where approved customers can use Mythos with workloads subject to ITAR [1].",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Mythos in AWS GovCloud",
+              "url": "https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud",
+              "published_at": "2026-11-30T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "community": {
+      "label": "Community",
+      "stories": []
+    },
+    "tips": {
+      "label": "Tips",
+      "stories": [
+        {
+          "id": "tip-2026-05-28-1",
+          "headline": "Use CLAUDE.md files to provide persistent context for your projects",
+          "summary": "CLAUDE.md files let you give Claude permanent instructions and context about your project that persist across conversations. Claude automatically loads these files when working in your codebase, eliminating the need to repeatedly explain project structure and conventions.",
+          "actionable_steps": [
+            "Create a CLAUDE.md file in your project root directory",
+            "Write clear instructions about your project's structure, conventions, and requirements",
+            "Add import statements for additional context files if needed"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 10,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code Docs: Hooks",
+              "url": "https://docs.anthropic.com/en/docs/claude-code/hooks",
+              "published_at": "2026-05-28T08:16:08.919Z"
+            }
+          ],
+          "created_at": "2026-05-28T08:16:26.129Z"
+        },
+        {
+          "id": "tip-2026-05-23-1",
+          "headline": "Use /usage command to track Claude Code resource consumption by category",
+          "summary": "The /usage command now provides detailed breakdowns of what's consuming your usage limits, including skills, subagents, plugins, and MCP server costs. This helps identify which features are driving your resource consumption for better optimization.",
+          "actionable_steps": [
+            "Type /usage in Claude Code",
+            "Review the per-category breakdown showing skills, subagents, plugins, and MCP-server costs",
+            "Identify high-usage categories to optimize your workflow"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 2,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.149",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21149",
+              "published_at": "2026-05-23T07:45:40.907Z"
+            }
+          ],
+          "created_at": "2026-05-23T07:45:56.432Z"
+        },
+        {
+          "id": "tip-2026-05-22-1",
+          "headline": "Pin Claude Code sessions to keep them alive during idle periods",
+          "summary": "Pinned sessions in Claude Code now persist even when not actively used and are only terminated under memory pressure after non-pinned sessions are closed first. This prevents losing your work context during breaks or when switching between tasks.",
+          "actionable_steps": [
+            "Open Claude Code and start an agents session",
+            "Press Ctrl+T to pin the current session",
+            "The session will now remain active even during idle periods"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 1,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.147",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21147",
+              "published_at": "2026-05-22T08:05:02.020Z"
+            }
+          ],
+          "created_at": "2026-05-22T08:05:13.276Z"
+        },
+        {
+          "id": "tip-2026-05-27-5",
+          "headline": "Create a CLAUDE.md file to provide project context",
+          "summary": "CLAUDE.md files give Claude persistent knowledge about your project's structure, conventions, and requirements. This helps Claude make better decisions and follow your specific guidelines consistently.",
+          "actionable_steps": [
+            "Create a CLAUDE.md file in your project root",
+            "Add project overview, coding standards, and key architectural decisions",
+            "Include file structure explanations and important context",
+            "Test that Claude references this information in its responses"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 10,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code Docs: Settings",
+              "url": "https://docs.anthropic.com/en/docs/claude-code/settings",
+              "published_at": "2026-05-27T08:15:51.508Z"
+            }
+          ],
+          "created_at": "2026-05-27T08:16:08.822Z"
+        },
+        {
+          "id": "tip-2026-04-15-1",
+          "headline": "Use ENABLE_PROMPT_CACHING_1H to extend prompt cache duration",
+          "summary": "Setting this environment variable enables 1-hour prompt cache TTL instead of the default, which can reduce API costs and improve response times for longer coding sessions. This works across API key, Bedrock, Vertex, and Foundry deployments.",
+          "actionable_steps": [
+            "Set the environment variable ENABLE_PROMPT_CACHING_1H=true in your system or deployment configuration",
+            "Restart Claude Code to apply the new caching setting",
+            "Monitor your usage to verify extended caching is working"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 2,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.108",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21108",
+              "published_at": "2026-04-15T07:29:39.027Z"
+            }
+          ],
+          "created_at": "2026-04-15T07:29:51.069Z"
+        }
+      ]
+    }
+  }
+}
