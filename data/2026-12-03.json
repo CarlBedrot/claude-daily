@@ -1,0 +1,237 @@
+{
+  "date": "2026-12-03",
+  "generated_at": "2026-12-03T05:49:21.762028Z",
+  "kind": "ai",
+  "digest": {
+    "lead": "You can now add a remote MCP server as a claude.ai connector straight from the terminal with `claude mcp add --web`, and Claude can run on premises for the first time through AWS AI Factories.",
+    "themes": [
+      "MCP & connectors",
+      "Claude on AWS",
+      "AI-assisted code review"
+    ],
+    "summary": "Anthropic research also found that plain agentic code review was the best LLM method for catching logic bugs, and a study of 2,000 Claude users linked wellbeing to how intentionally people use AI rather than how much."
+  },
+  "tabs": {
+    "claude_code": {
+      "label": "Claude Code",
+      "stories": [
+        {
+          "id": "claude-code-001",
+          "headline": "Add remote MCP servers as claude.ai connectors from your terminal",
+          "summary": "The latest Claude Code release adds `claude mcp add --web`, which registers a remote MCP server as a claude.ai connector on paid plans [1]. It also brings Tab completion for common command arguments, click-to-view for file paths, and a new hook event for interrupted turns [1].",
+          "key_points": [
+            "`claude mcp add --web` adds a remote MCP server as a claude.ai connector from the terminal, on paid plans [1]",
+            "Tab completes arguments for `/model`, `/effort`, `/mcp`, `/advisor`, `/tui` and `/color` [1]",
+            "In fullscreen, in a git repo and a window at least 110 columns wide, clicking a file path in a reply opens the file beside the chat at that line [1]",
+            "A new `Interrupt` hook event fires when a turn is interrupted and says whether a person, another session or the system stopped it [1]",
+            "Cloud sessions now load the plugins and mods in a repository's `.claude/skills` [1]",
+            "Computer use approvals now end after 2 hours without use and always 24 hours after you approve [1]"
+          ],
+          "impact": "If you use the same MCP servers in Claude Code and on claude.ai, you can now set one up for both without leaving the terminal.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code 2.1.335 changelog",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21335",
+              "published_at": "2026-12-03T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-code-002",
+          "headline": "Anthropic research: agentic code review finds logic bugs best",
+          "summary": "Anthropic built a benchmark of 21 historical, since-patched logic bugs from open-source projects and tested several LLM methods for finding them [1]. Simpler techniques, such as having an LLM do an agentic code review, gave the best results, without specialized tooling or human guidance [1].",
+          "impact": "Logic bugs slip past fuzzers and sanitizers; this is evidence that letting Claude review code agentically is a practical way to catch them.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Finding logic bugs without general-purpose bug oracles",
+              "url": "https://www.anthropic.com/research/finding-logic-bugs",
+              "published_at": "2026-12-02T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "claude_ai": {
+      "label": "Claude.ai",
+      "stories": [
+        {
+          "id": "claude-ai-001",
+          "headline": "Claude can now run on premises via AWS AI Factories",
+          "summary": "Announced at re:Invent, Claude via AWS AI Factories lets enterprises run Claude in their own data center on a deployment AWS builds and operates, with inference and data staying on premises [1][2]. Claude Managed Agents for Amazon Bedrock is also now in public preview, with AWS operating the service and IAM and CloudTrail for governance [1].",
+          "key_points": [
+            "Claude is served through Amazon Bedrock inside the AI Factory; customers provide space, power and cooling [2]",
+            "Opus, Sonnet and Haiku models are available; access to Fable varies by geography [2]"
+          ],
+          "impact": "Opens Claude to organizations whose rules require sensitive data to stay in their own data centers.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "New ways to build with Claude on AWS",
+              "url": "https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws",
+              "published_at": "2026-12-02T00:00:00.000Z"
+            },
+            {
+              "type": "blog",
+              "title": "Run Claude on premises via AWS AI Factories",
+              "url": "https://claude.com/resources/articles/run-claude-on-premises-via-AWS-AI-factories",
+              "published_at": "2026-12-02T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-ai-002",
+          "headline": "Study of 2,000 Claude users links wellbeing to intentional AI use",
+          "summary": "Anthropic ran an observational study of around 2,000 Claude users, with a six-month follow-up of about 600 [1]. How people approached AI, such as how intentionally they used it, was associated with wellbeing, while the amount they used Claude.ai showed almost no association [1].",
+          "key_points": [
+            "Young adults aged 18 to 24 reported lower scores than older participants across all wellbeing measures [1]",
+            "Life satisfaction dipped slightly over six months, but changes in Claude use did not explain the drop [1]"
+          ],
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Wellbeing and AI use: a study of 2,000 Claude users",
+              "url": "https://www.anthropic.com/research/wellbeing-ai-use",
+              "published_at": "2026-12-02T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "community": {
+      "label": "Community",
+      "stories": []
+    },
+    "tips": {
+      "label": "Tips",
+      "stories": [
+        {
+          "id": "tip-2026-07-26-1",
+          "headline": "Enable strict network allowlisting for sandboxed commands",
+          "summary": "The new sandbox.network.strictAllowlist setting silently denies requests to non-allowlisted hosts instead of prompting, which tightens security for automated or unattended Claude Code runs. This is useful for CI/CD or agentic workflows where you don't want interactive approval prompts.",
+          "actionable_steps": [
+            "Open your Claude Code settings file (project or global)",
+            "Add the sandbox.network.strictAllowlist key set to true",
+            "Define your allowed hosts list to ensure required domains aren't blocked",
+            "Test a sandboxed command to confirm non-allowlisted hosts are denied silently"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 15,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.219",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21219",
+              "published_at": "2026-07-26T09:05:39.916Z"
+            }
+          ],
+          "created_at": "2026-07-26T09:05:51.398Z"
+        },
+        {
+          "id": "tip-2026-05-21-1",
+          "headline": "Use `/code-review` with effort levels for better code analysis",
+          "summary": "The `/simplify` command has been renamed to `/code-review` and now accepts optional effort levels like 'high' for more thorough analysis. This gives you better control over how deeply Claude examines your code for potential improvements.",
+          "actionable_steps": [
+            "Replace any existing `/simplify` commands with `/code-review`",
+            "Add effort levels like `/code-review high` for more thorough analysis",
+            "Use `/code-review low` for quick reviews or `/code-review medium` for standard analysis"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 2,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.146",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21146",
+              "published_at": "2026-05-21T08:10:25.551Z"
+            }
+          ],
+          "created_at": "2026-05-21T08:10:38.448Z"
+        },
+        {
+          "id": "tip-2026-03-26-2",
+          "headline": "Configure streaming timeout for better connection handling",
+          "summary": "The new CLAUDE_STREAM_IDLE_TIMEOUT_MS environment variable lets you customize how long Claude Code waits before timing out idle streaming connections. This helps prevent unnecessary disconnections during long-running operations.",
+          "actionable_steps": [
+            "Set the CLAUDE_STREAM_IDLE_TIMEOUT_MS environment variable",
+            "Choose a timeout value in milliseconds (default is 90000 for 90 seconds)",
+            "Restart Claude Code for the setting to take effect"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 3,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.83",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#2183",
+              "published_at": "2026-03-26T06:24:36.961Z"
+            }
+          ],
+          "created_at": "2026-03-26T06:24:56.786Z"
+        },
+        {
+          "id": "tip-2026-05-27-4",
+          "headline": "Set up MCP servers to extend Claude's capabilities",
+          "summary": "Model Context Protocol (MCP) servers allow Claude to connect to external services like databases, APIs, and monitoring tools. This dramatically expands what Claude can do beyond just code editing.",
+          "actionable_steps": [
+            "Create or locate a `.mcp.json` file in your project",
+            "Add server configuration with connection details",
+            "Install the MCP server using Claude Code's MCP management",
+            "Verify the connection and test available tools"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 15,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code Docs: Mcp",
+              "url": "https://docs.anthropic.com/en/docs/claude-code/mcp",
+              "published_at": "2026-05-27T08:15:51.352Z"
+            }
+          ],
+          "created_at": "2026-05-27T08:16:08.822Z"
+        },
+        {
+          "id": "tip-curated-podcast-ai-daily-brief",
+          "created_at": "2026-07-05T11:50:00Z",
+          "headline": "Podcast: The AI Daily Brief keeps you current in 20 minutes a day",
+          "summary": "The AI Daily Brief by Nathaniel Whittemore delivers daily news analysis on everything AI — from new model releases and agent tooling to the practical questions of how AI changes work. A good audio companion to this site: listen on the commute, then dig into the Claude-specific details here.",
+          "author": {
+            "name": "Nathaniel Whittemore",
+            "role": "Host, The AI Daily Brief"
+          },
+          "actionable_steps": [
+            "Search for 'The AI Daily Brief' in your podcast app (Apple Podcasts, Spotify) or visit aidailybrief.ai",
+            "Episodes are ~20 minutes — fits a commute or coffee break",
+            "The headline segment covers the day's biggest story; stay for the analysis"
+          ],
+          "sources": [
+            {
+              "type": "blog",
+              "title": "The AI Daily Brief — official site",
+              "url": "https://aidailybrief.ai/",
+              "published_at": "2026-07-05T00:00:00Z"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
