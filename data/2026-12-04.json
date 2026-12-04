@@ -1,0 +1,236 @@
+{
+  "date": "2026-12-04",
+  "generated_at": "2026-12-04T05:48:54.906380Z",
+  "kind": "ai",
+  "digest": {
+    "lead": "Organizations managed in Anthropic's Enterprise Admin Console can now push hooks and a status line to every Claude Code user, and the Claude Platform gets a Terraform provider in beta.",
+    "themes": [
+      "Central admin",
+      "Agent containment",
+      "Infrastructure as code"
+    ],
+    "summary": "Anthropic also showed how honeytokens can stop agents that stray out of scope, and an Anthropic-sponsored IDC study reports large time savings from Claude Code at four enterprises."
+  },
+  "tabs": {
+    "claude_code": {
+      "label": "Claude Code",
+      "stories": [
+        {
+          "id": "claude-code-001",
+          "headline": "Admins can now push Claude Code hooks and a status line from the Enterprise Admin Console",
+          "summary": "The latest Claude Code release applies hooks and a status line from organizations managed in Anthropic's Enterprise Admin Console, including hooks already saved there [1]. It also lets you answer an agent teammate's permission prompt from Remote Control and adds search to `/help` [1].",
+          "key_points": [
+            "Hooks and the status line set in the Enterprise Admin Console now reach every member's Claude Code [1]",
+            "You can answer an in-process agent teammate's permission prompt from Remote Control [1]",
+            "`/help` command lists are searchable [1]",
+            "Claude Code now says when automatic compaction gives up [1]",
+            "`BASH_DEFAULT_BACKGROUND_TIMEOUT_MS` lengthens the default limit for background shell commands in Agent SDK and cloud sessions [1]",
+            "`claude plugin validate` warns about plugins with files in `bin/`, which claude.ai refuses [1]"
+          ],
+          "impact": "For teams on the Enterprise Admin Console, hooks become a central policy tool instead of something each developer sets up.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code 2.1.336 changelog",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21336",
+              "published_at": "2026-12-03T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-code-002",
+          "headline": "Honeytokens can stop agents that stray out of scope",
+          "summary": "Anthropic describes combining honeytokens, small pieces of bait data placed near sensitive workloads, with refusal strings that abort a model's response the moment they are read [1]. Unlike classic honeytokens, these stop an agent immediately, even if it never uses the token [1].",
+          "impact": "A cheap extra layer for anyone running agents with broad access: detect and halt attempts to expand scope or escape a sandbox.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Containing AI agents with honeytokens",
+              "url": "https://www.anthropic.com/research/honeytokens",
+              "published_at": "2026-12-03T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-code-003",
+          "headline": "IDC study: four enterprises report 46.7% average time savings with Claude Code",
+          "summary": "In an IDC study sponsored by Anthropic, engineering teams at four U.S. organizations reported an average time saving of 46.7% with Claude Code, equal to 18.7 hours per developer in a 40-hour week [1]. The companies put the freed capacity into backlog, technical debt, modernization and experimentation [1].",
+          "perspectives": "The study is sponsored by Anthropic, covers only four organizations, and is based on interviews early in their production use [1].",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Understanding the business value of Claude Code",
+              "url": "https://claude.com/resources/articles/understanding-the-business-value-of-claude-code",
+              "published_at": "2026-12-03T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "claude_ai": {
+      "label": "Claude.ai",
+      "stories": [
+        {
+          "id": "claude-ai-001",
+          "headline": "Claude Platform gets a Terraform provider in beta",
+          "summary": "A new Terraform provider, in beta, lets you manage Claude Platform resources as code [1]. It covers organization resources such as workspaces, service accounts and Workload Identity Federation, plus Claude Managed Agents resources such as agents, environments, vaults and skills [1].",
+          "impact": "Teams that already manage cloud infrastructure with Terraform can now version their Claude setup the same way.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Platform release notes, December 3, 2026",
+              "url": "https://platform.claude.com/docs/en/release-notes/overview#december-3-2026",
+              "published_at": "2026-12-03T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-ai-002",
+          "headline": "How people used Claude during the 2026 midterms",
+          "summary": "More people used Claude during the 2026 US midterms than in any earlier US election; on Election Day about 10% of US Claude.ai conversations touched on politics [1]. Most people sought information rather than asking Claude to decide for them, though they were more likely to ask for help choosing in lower-profile races such as ballot measures [1].",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Looking back on the 2026 midterms",
+              "url": "https://www.anthropic.com/research/2026-midterms",
+              "published_at": "2026-12-03T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "community": {
+      "label": "Community",
+      "stories": []
+    },
+    "tips": {
+      "label": "Tips",
+      "stories": [
+        {
+          "id": "tip-2026-03-26-1",
+          "headline": "Enable PowerShell tool for Windows development workflows",
+          "summary": "Claude Code now includes an opt-in PowerShell tool that allows Windows users to execute PowerShell commands directly through Claude. This provides native Windows command-line access for system administration and development tasks.",
+          "actionable_steps": [
+            "Update Claude Code to version 2.1.84 or later",
+            "Enable the PowerShell tool in your settings as a preview feature",
+            "Visit https://code.claude.com/docs/en/tools-reference#powershell-tool for configuration details"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.84",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#2184",
+              "published_at": "2026-03-26T06:24:36.961Z"
+            }
+          ],
+          "created_at": "2026-03-26T06:24:56.786Z"
+        },
+        {
+          "id": "tip-003",
+          "created_at": "2026-03-08T00:00:00Z",
+          "headline": "Use Claude's extended thinking for complex architectural decisions",
+          "summary": "When asking Claude to make non-trivial design choices — like choosing between patterns, structuring a new module, or planning a migration — enabling extended thinking produces significantly better results. Claude will reason through trade-offs before committing to an approach, catching issues that quick responses miss.",
+          "author": {
+            "name": "Community",
+            "role": "r/ClaudeAI contributors"
+          },
+          "actionable_steps": [
+            "For architecture questions, ask Claude to 'think through the trade-offs' explicitly",
+            "Use Claude Code's plan mode (shift+tab) for multi-step tasks that need careful reasoning",
+            "Review Claude's reasoning in extended thinking to catch flawed assumptions early"
+          ],
+          "sources": [
+            {
+              "type": "reddit",
+              "title": "Tips for getting better architectural advice from Claude",
+              "url": "https://www.reddit.com/r/ClaudeAI/comments/example",
+              "published_at": "2025-07-15T00:00:00Z"
+            }
+          ]
+        },
+        {
+          "id": "tip-2026-04-11-1",
+          "headline": "Use `/team-onboarding` command to generate teammate ramp-up guides",
+          "summary": "Claude Code can automatically create onboarding documentation for new team members based on your local usage patterns. This saves time creating training materials and ensures consistency in how team members learn your workflows.",
+          "actionable_steps": [
+            "Update to Claude Code v2.1.101 or later",
+            "Run the `/team-onboarding` command in your Claude Code interface",
+            "Review the generated ramp-up guide and customize as needed",
+            "Share the guide with new team members"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.101",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21101",
+              "published_at": "2026-04-11T07:20:03.789Z"
+            }
+          ],
+          "created_at": "2026-04-11T07:20:14.398Z"
+        },
+        {
+          "id": "tip-2026-07-07-2",
+          "headline": "Use workflow.run_id and workflow.name OTel attributes to trace workflow runs",
+          "summary": "Claude Code now emits workflow.run_id and workflow.name as OpenTelemetry attributes on telemetry from workflow-spawned agents. This lets teams reconstruct the full activity of a workflow run from their observability backend.",
+          "actionable_steps": [
+            "Ensure OpenTelemetry export is configured for your Claude Code instance",
+            "Query your OTel backend for workflow.run_id and workflow.name attributes",
+            "Filter/group traces by these attributes to reconstruct a workflow run's activity"
+          ],
+          "difficulty": "advanced",
+          "estimated_minutes": 15,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code Docs: Settings",
+              "url": "https://docs.anthropic.com/en/docs/claude-code/settings",
+              "published_at": "2026-07-07T10:15:46.132Z"
+            }
+          ],
+          "created_at": "2026-07-07T10:15:52.756Z"
+        },
+        {
+          "id": "tip-2026-06-05-1",
+          "headline": "Use /plugin list command to manage Claude Code plugins",
+          "summary": "The new /plugin list command helps you track which plugins are installed and their status. You can filter to see only enabled or disabled plugins, making plugin management much easier.",
+          "actionable_steps": [
+            "Type `/plugin list` in Claude Code to see all installed plugins",
+            "Use `/plugin list --enabled` to see only active plugins",
+            "Use `/plugin list --disabled` to see only inactive plugins"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 2,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.163",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21163",
+              "published_at": "2026-06-05T08:18:39.804Z"
+            }
+          ],
+          "created_at": "2026-06-05T08:18:52.541Z"
+        }
+      ]
+    }
+  }
+}
