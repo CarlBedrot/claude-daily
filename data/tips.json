@@ -1863,6 +1863,32 @@
         }
       ],
       "created_at": "2026-11-30T05:49:43.326656Z"
+    },
+    {
+      "id": "tip-2026-12-06-1",
+      "headline": "Give Claude a check it can run, and enforce it with a Stop hook",
+      "summary": "Claude stops when work looks done. Anthropic's best practices recommend giving it something that returns pass or fail, such as tests, a build or a linter, so it can close the loop itself; a Stop hook makes that check mandatory [1].",
+      "actionable_steps": [
+        "Put the command that runs your tests or typecheck in CLAUDE.md, since that is the single most useful line it can hold",
+        "For a loose version, say it in the prompt: \"run the auth tests after, and keep going until they pass\"",
+        "To enforce it, add a Stop hook in .claude/settings.json that runs the check and exits with code 2 on failure, for example `pnpm tsc --noEmit 1>&2 || exit 2`",
+        "Ask Claude for evidence: the command it ran and its output, not just \"all tests pass\""
+      ],
+      "difficulty": "intermediate",
+      "estimated_minutes": 15,
+      "author": {
+        "name": "Anthropic",
+        "role": "Official documentation"
+      },
+      "sources": [
+        {
+          "type": "blog",
+          "title": "Best practices for Claude Code: Give Claude a check to run",
+          "url": "https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run",
+          "published_at": "2026-12-06T00:00:00.000Z"
+        }
+      ],
+      "created_at": "2026-12-06T05:48:56.448437Z"
     }
   ]
 }

@@ -1,0 +1,158 @@
+{
+  "date": "2026-12-06",
+  "generated_at": "2026-12-06T05:48:56.448437Z",
+  "kind": "ai",
+  "digest": {
+    "lead": "A quiet weekend: no new Claude Code release or Anthropic announcement since Friday's briefing.",
+    "themes": [
+      "Quiet day"
+    ],
+    "summary": "Today's tip shows how to give Claude a check it can run, and how a Stop hook makes it keep working until that check passes."
+  },
+  "tabs": {
+    "claude_code": {
+      "label": "Claude Code",
+      "stories": []
+    },
+    "claude_ai": {
+      "label": "Claude.ai",
+      "stories": []
+    },
+    "community": {
+      "label": "Community",
+      "stories": []
+    },
+    "tips": {
+      "label": "Tips",
+      "stories": [
+        {
+          "id": "tip-2026-12-06-1",
+          "headline": "Give Claude a check it can run, and enforce it with a Stop hook",
+          "summary": "Claude stops when work looks done. Anthropic's best practices recommend giving it something that returns pass or fail, such as tests, a build or a linter, so it can close the loop itself; a Stop hook makes that check mandatory [1].",
+          "actionable_steps": [
+            "Put the command that runs your tests or typecheck in CLAUDE.md, since that is the single most useful line it can hold",
+            "For a loose version, say it in the prompt: \"run the auth tests after, and keep going until they pass\"",
+            "To enforce it, add a Stop hook in .claude/settings.json that runs the check and exits with code 2 on failure, for example `pnpm tsc --noEmit 1>&2 || exit 2`",
+            "Ask Claude for evidence: the command it ran and its output, not just \"all tests pass\""
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 15,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Best practices for Claude Code: Give Claude a check to run",
+              "url": "https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run",
+              "published_at": "2026-12-06T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "tip-2026-07-08-2",
+          "headline": "Update to Claude Code v2.1.203 to fix background session stalls and stale tokens",
+          "summary": "This version resolves a macOS regression causing 15-20 second stalls when opening background sessions, fixes permanently unresponsive background sessions due to stale daemon tokens, and adds visibility improvements like login expiry warnings and a manual permission mode badge.",
+          "actionable_steps": [
+            "Update Claude Code to v2.1.203 or later",
+            "If using background/macOS sessions, confirm the 15-20s stall on switching sessions is resolved",
+            "Watch for the new login-expiry warning to re-authenticate before background sessions are interrupted",
+            "Check the footer for the grey pause badge to confirm manual permission mode status"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.203",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21203",
+              "published_at": "2026-07-08T09:17:24.418Z"
+            }
+          ],
+          "created_at": "2026-07-08T09:17:38.162Z"
+        },
+        {
+          "id": "tip-2026-06-03-1",
+          "headline": "Set up OTEL_RESOURCE_ATTRIBUTES to track Claude Code usage by team",
+          "summary": "Claude Code v2.1.161 now includes OTEL_RESOURCE_ATTRIBUTES values as labels on metric datapoints. This allows you to slice and analyze usage metrics by custom dimensions like team, repository, or project. Essential for organizations wanting to track and optimize Claude usage across different groups.",
+          "actionable_steps": [
+            "Set the OTEL_RESOURCE_ATTRIBUTES environment variable with your desired labels (e.g., 'team=backend,repo=api-service')",
+            "Restart Claude Code to apply the new resource attributes",
+            "Check your metrics dashboard to verify the new labels appear on datapoints",
+            "Create queries or dashboards filtering by your custom dimensions"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 10,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.161",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21161",
+              "published_at": "2026-06-03T08:36:29.449Z"
+            }
+          ],
+          "created_at": "2026-06-03T08:36:43.310Z"
+        },
+        {
+          "id": "tip-2026-05-05-1",
+          "headline": "Use bare /color command to randomize your Claude Code session color",
+          "summary": "The /color command without arguments now automatically selects a random color for your session. This provides a quick way to visually distinguish different sessions without manually choosing colors.",
+          "actionable_steps": [
+            "Open Claude Code terminal",
+            "Type `/color` (without any arguments)",
+            "Press Enter to apply a random session color"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 1,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.128",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21128",
+              "published_at": "2026-05-05T07:35:25.104Z"
+            }
+          ],
+          "created_at": "2026-05-05T07:35:34.870Z"
+        },
+        {
+          "id": "tip-2026-05-09-1",
+          "headline": "Enable feedback surveys for enterprise OpenTelemetry users",
+          "summary": "If your enterprise captures telemetry data through OpenTelemetry, you can now re-enable Claude Code's session quality surveys to gather user feedback. This helps organizations collect structured feedback data alongside their existing telemetry infrastructure.",
+          "actionable_steps": [
+            "Set the environment variable CLAUDE_CODE_ENABLE_FEEDBACK_SURVEY_FOR_OTEL=true",
+            "Restart your Claude Code application",
+            "Verify that session quality surveys now appear in your Claude Code interface"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.136",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21136",
+              "published_at": "2026-05-09T07:31:06.758Z"
+            }
+          ],
+          "created_at": "2026-05-09T07:31:18.385Z"
+        }
+      ]
+    }
+  }
+}
