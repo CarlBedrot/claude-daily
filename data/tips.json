@@ -1889,6 +1889,33 @@
         }
       ],
       "created_at": "2026-12-06T05:48:56.448437Z"
+    },
+    {
+      "id": "tip-2026-12-07-1",
+      "headline": "Keep CLAUDE.md short: only what Claude can't work out from the code",
+      "summary": "CLAUDE.md loads into every session, so every line costs a little attention on every task. Anthropic recommends keeping it to commands, misleading spots in the code, decisions that aren't in the repo, and anything you've had to correct twice [1].",
+      "actionable_steps": [
+        "List the exact test, typecheck and lint commands, including how to run a single test file",
+        "Note misleading code (an old pattern not to copy, a directory that looks unused but isn't) and team decisions that aren't written down in the repo",
+        "Start from `/init`, then mostly remove lines; the memory guide recommends staying under 200",
+        "Run `/doctor` for suggested cuts and `/doctor prompt-audit` to flag outdated or contradictory instructions",
+        "Put personal preferences in CLAUDE.local.md and add it to .gitignore"
+      ],
+      "difficulty": "beginner",
+      "estimated_minutes": 15,
+      "author": {
+        "name": "Anthropic",
+        "role": "Official documentation"
+      },
+      "sources": [
+        {
+          "type": "blog",
+          "title": "Best practices for Claude Code: Keep CLAUDE.md short",
+          "url": "https://code.claude.com/docs/en/best-practices#keep-claude-md-short",
+          "published_at": "2026-12-07T00:00:00.000Z"
+        }
+      ],
+      "created_at": "2026-12-07T05:48:34.570617Z"
     }
   ]
 }

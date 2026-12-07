@@ -1,0 +1,158 @@
+{
+  "date": "2026-12-07",
+  "generated_at": "2026-12-07T05:48:34.570617Z",
+  "kind": "ai",
+  "digest": {
+    "lead": "Still quiet: no new Claude Code release or Anthropic announcement since Friday.",
+    "themes": [
+      "Quiet day"
+    ],
+    "summary": "Today's tip covers what belongs in CLAUDE.md, and what to cut, according to Anthropic's own best practices."
+  },
+  "tabs": {
+    "claude_code": {
+      "label": "Claude Code",
+      "stories": []
+    },
+    "claude_ai": {
+      "label": "Claude.ai",
+      "stories": []
+    },
+    "community": {
+      "label": "Community",
+      "stories": []
+    },
+    "tips": {
+      "label": "Tips",
+      "stories": [
+        {
+          "id": "tip-2026-12-07-1",
+          "headline": "Keep CLAUDE.md short: only what Claude can't work out from the code",
+          "summary": "CLAUDE.md loads into every session, so every line costs a little attention on every task. Anthropic recommends keeping it to commands, misleading spots in the code, decisions that aren't in the repo, and anything you've had to correct twice [1].",
+          "actionable_steps": [
+            "List the exact test, typecheck and lint commands, including how to run a single test file",
+            "Note misleading code (an old pattern not to copy, a directory that looks unused but isn't) and team decisions that aren't written down in the repo",
+            "Start from `/init`, then mostly remove lines; the memory guide recommends staying under 200",
+            "Run `/doctor` for suggested cuts and `/doctor prompt-audit` to flag outdated or contradictory instructions",
+            "Put personal preferences in CLAUDE.local.md and add it to .gitignore"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Best practices for Claude Code: Keep CLAUDE.md short",
+              "url": "https://code.claude.com/docs/en/best-practices#keep-claude-md-short",
+              "published_at": "2026-12-07T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "tip-2026-07-08-5",
+          "headline": "Use Claude Code's VS Code extension features to streamline your workflow",
+          "summary": "The VS Code integration offers checkpoints for rewinding changes, background process monitoring, terminal output inclusion in prompts, and git integration for commits and PRs, all of which speed up iterative development inside the IDE.",
+          "actionable_steps": [
+            "Install the Claude Code VS Code extension and sign in",
+            "Use checkpoints to rewind to earlier states when changes go wrong",
+            "Enable including terminal output in prompts so Claude sees command results directly",
+            "Use the git integration to create commits and pull requests, and try git worktrees for parallel tasks"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 10,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code Docs: Ide Integrations",
+              "url": "https://docs.anthropic.com/en/docs/claude-code/ide-integrations",
+              "published_at": "2026-07-08T09:17:26.998Z"
+            }
+          ],
+          "created_at": "2026-07-08T09:17:38.162Z"
+        },
+        {
+          "id": "tip-2026-08-06-3",
+          "headline": "Update Claude Code to patch the Bash permission bypass",
+          "summary": "A crafted Bash command could previously hide parts of itself from permission checks, and tab-padded or invisible Unicode characters could hide command content from approval dialogs. Updating closes this security gap.",
+          "actionable_steps": [
+            "Update Claude Code to v2.1.223 or later",
+            "Re-review any custom permission rules that rely on command string matching",
+            "Verify approval dialogs now display full command text before approving"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code Docs: Best Practices",
+              "url": "https://docs.anthropic.com/en/docs/claude-code/best-practices",
+              "published_at": "2026-08-06T09:32:34.672Z"
+            }
+          ],
+          "created_at": "2026-08-06T09:32:55.070Z"
+        },
+        {
+          "id": "tip-2026-04-23-1",
+          "headline": "Use visual mode in Claude Code for text selection and editing",
+          "summary": "Claude Code now supports vim-style visual mode (v) and visual-line mode (V) for selecting and manipulating text. This enables more efficient text editing workflows similar to vim editors.",
+          "actionable_steps": [
+            "Press 'v' to enter visual mode for character-by-character selection",
+            "Press 'V' to enter visual-line mode for line-by-line selection",
+            "Use standard vim operators on your selected text"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.118",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21118",
+              "published_at": "2026-04-23T07:30:08.080Z"
+            }
+          ],
+          "created_at": "2026-04-23T07:30:24.917Z"
+        },
+        {
+          "id": "tip-2026-05-13-1",
+          "headline": "Use case-insensitive agent type names in Claude Code configurations",
+          "summary": "Claude Code now accepts agent type names with any casing and separators. This makes configuration more flexible and reduces errors from formatting inconsistencies.",
+          "actionable_steps": [
+            "In your Claude Code configuration, use any casing for agent types (e.g., 'Code Reviewer', 'code-reviewer', 'CODE_REVIEWER')",
+            "Test that your existing configurations still work with the new flexible matching",
+            "Update documentation to reflect the more flexible naming convention"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.140",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21140",
+              "published_at": "2026-05-13T07:57:26.247Z"
+            }
+          ],
+          "created_at": "2026-05-13T07:57:42.216Z"
+        }
+      ]
+    }
+  }
+}
