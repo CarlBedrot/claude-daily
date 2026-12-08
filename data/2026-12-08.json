@@ -1,0 +1,215 @@
+{
+  "date": "2026-12-08",
+  "generated_at": "2026-12-08T05:48:16.531168Z",
+  "kind": "ai",
+  "digest": {
+    "lead": "Claude Code now warns that auto mode's built-in safety check is ending for some sessions, and Remote Control asks before it turns on by default.",
+    "themes": [
+      "Auto mode",
+      "Remote Control",
+      "Research on coding agents"
+    ],
+    "summary": "An Anthropic trial gave 400 social scientists Claude Code: they used AI for more of their analysis, but six months later had not published more. Anthropic's forward deployed engineers also shared their playbook for taking an agent from idea to production."
+  },
+  "tabs": {
+    "claude_code": {
+      "label": "Claude Code",
+      "stories": [
+        {
+          "id": "claude-code-001",
+          "headline": "Claude Code warns that auto mode's built-in safety check is ending",
+          "summary": "The latest release adds a warning that auto mode's built-in safety check is ending, in sessions that connect to Anthropic directly or through a gateway and don't get the server-side check that replaces it [1]. It also changes Remote Control to ask in the terminal before it turns on by default [1].",
+          "key_points": [
+            "A second warning explains what will change for hooks that edit tool input once the built-in check ends [1]",
+            "When its safety check can't run, auto mode now asks you in more cases instead of refusing [1]",
+            "Remote Control asks before turning on by default; to get it back where it is now off, remove `disableRemoteControl: true` from your settings [1]",
+            "Permission prompts now wait while you have an unsent message: send, clear or stash it (Ctrl+S) to answer [1]",
+            "Newly installed plugins load into open sessions on their own, without `/reload-plugins` [1]",
+            "Haiku 5.5 is now in `/model` on Bedrock, Vertex and Foundry [1]"
+          ],
+          "impact": "If you rely on auto mode or have hooks that rewrite tool input, read the new warnings in your sessions and check how the change affects your setup.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code 2.1.339 changelog",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21339",
+              "published_at": "2026-12-07T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-code-002",
+          "headline": "Trial: Claude Code changed how social scientists work, not yet how much they publish",
+          "summary": "In a randomized trial started in March 2026, Anthropic gave 400 social science researchers access to Claude Code and compared them with a control group over six months [1]. They used AI more for data cleaning, analysis and robustness checks and started 14% more empirical projects, but had not submitted or posted more papers, and their work scored on par with the control group [1].",
+          "key_points": [
+            "Researchers who had adopted coding agents on their own produced more research than nonadopters [1]",
+            "After the free period, 31% of the treated group paid for Claude Max, versus 14% of the control group [1]",
+            "Participants named data availability and writing, not coding, as the main barriers [1]"
+          ],
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Can coding agents accelerate social science?",
+              "url": "https://www.anthropic.com/research/social-science-rct",
+              "published_at": "2026-12-07T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "claude_ai": {
+      "label": "Claude.ai",
+      "stories": [
+        {
+          "id": "claude-ai-001",
+          "headline": "Anthropic's playbook for getting an agent from idea to production",
+          "summary": "Anthropic's forward deployed engineers shared the process they run with enterprise customers to take a single agent from idea to production: five phases and 13 steps covering use case intake, design, evals and sign-off [1]. They note that a prototype can take days, while most of the time to production goes to system access, expert review and risk and compliance sign-off [1].",
+          "impact": "Useful for teams stuck between a working prototype and a production launch, especially in regulated industries.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "How Anthropic's engineers turn ideas into AI agents",
+              "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+              "published_at": "2026-12-07T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "community": {
+      "label": "Community",
+      "stories": []
+    },
+    "tips": {
+      "label": "Tips",
+      "stories": [
+        {
+          "id": "tip-2026-03-28-1",
+          "headline": "Add session tracking header for proxy aggregation",
+          "summary": "Use the `X-Claude-Code-Session-Id` header in your API requests to help proxies group requests by session without needing to parse request bodies. This improves routing and monitoring capabilities when using Claude Code through proxy servers.",
+          "actionable_steps": [
+            "Add the `X-Claude-Code-Session-Id` header to your Claude Code API requests",
+            "Set the header value to your session identifier",
+            "Configure your proxy to use this header for request aggregation instead of body parsing"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 10,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.86",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#2186",
+              "published_at": "2026-03-28T07:17:40.679Z"
+            }
+          ],
+          "created_at": "2026-03-28T07:18:00.001Z"
+        },
+        {
+          "id": "tip-2026-08-06-1",
+          "headline": "Use owner wildcard entries to manage marketplace access at the org level",
+          "summary": "Claude Code now supports `\"owner/*\"` wildcard entries in managed settings, letting admins allow or block all marketplace repos under a GitHub org in one rule instead of listing each repo individually.",
+          "actionable_steps": [
+            "Open your managed settings file for Claude Code",
+            "Add an entry like `\"owner/*\"` under `strictKnownMarketplaces` or `blockedMarketplaces`",
+            "Replace `owner` with the GitHub org name you want to allow or block",
+            "Save and redeploy the settings to apply org-wide marketplace rules"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 10,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.223",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21223",
+              "published_at": "2026-08-06T09:32:34.294Z"
+            }
+          ],
+          "created_at": "2026-08-06T09:32:55.070Z"
+        },
+        {
+          "id": "tip-001",
+          "created_at": "2026-03-08T00:00:00Z",
+          "headline": "Use @-mentions to give Claude Code precise file context",
+          "summary": "Boris Cherny, creator of Claude Code, recommends using @-mentions to point Claude at specific files instead of letting it search. This dramatically reduces token usage and improves accuracy since Claude works with the exact files you intend rather than guessing from project structure.",
+          "author": {
+            "name": "Boris Cherny",
+            "role": "Creator of Claude Code"
+          },
+          "actionable_steps": [
+            "Type @ in Claude Code to see a file picker with fuzzy search",
+            "Select the specific files relevant to your task before writing your prompt",
+            "Combine multiple @-mentions for cross-file tasks like refactoring"
+          ],
+          "sources": [
+            {
+              "type": "twitter",
+              "title": "Boris Cherny on using @-mentions effectively",
+              "url": "https://x.com/AriPerkkio/status/1929872553765572828",
+              "published_at": "2025-06-03T12:00:00Z"
+            }
+          ]
+        },
+        {
+          "id": "tip-2026-11-30-1",
+          "headline": "Have Claude Code evaluate and improve the tools you give agents",
+          "summary": "Anthropic's engineering team recommends treating agent tools as software for a non-deterministic user: prototype them, measure them with an evaluation of realistic tasks, then let Claude Code analyze the results and refine the tools [1].",
+          "actionable_steps": [
+            "Prototype your tools quickly and connect a local MCP server with `claude mcp add <name> <command> [args...]` to try them in Claude Code",
+            "Write an evaluation of realistic tasks that need your tools, and run it to get a baseline",
+            "Give Claude Code the evaluation transcripts and ask it to improve the tool descriptions and responses, then re-run the evaluation",
+            "Namespace related tools, return meaningful context rather than raw IDs, and keep tool responses token-efficient"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 45,
+          "author": {
+            "name": "Anthropic",
+            "role": "Engineering"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Writing effective tools for agents — with agents",
+              "url": "https://www.anthropic.com/research/writing-tools-for-agents",
+              "published_at": "2026-11-29T00:00:00.000Z"
+            }
+          ],
+          "created_at": "2026-11-30T05:49:43.326656Z"
+        },
+        {
+          "id": "tip-2026-06-11-1",
+          "headline": "Configure AWS region in ~/.aws config files for Bedrock integration",
+          "summary": "Claude Code now reads AWS region from your local AWS config files when AWS_REGION environment variable isn't set. This follows AWS SDK precedence rules and simplifies setup for Bedrock users.",
+          "actionable_steps": [
+            "Create or edit ~/.aws/config file",
+            "Add [default] section with region = your-aws-region (e.g., us-east-1)",
+            "Remove or unset AWS_REGION environment variable to test the fallback",
+            "Use /status command in Claude Code to verify the region source"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 3,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.172",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21172",
+              "published_at": "2026-06-11T08:30:28.667Z"
+            }
+          ],
+          "created_at": "2026-06-11T08:30:42.369Z"
+        }
+      ]
+    }
+  }
+}
