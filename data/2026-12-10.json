@@ -1,0 +1,232 @@
+{
+  "date": "2026-12-10",
+  "generated_at": "2026-12-10T05:48:27.997667Z",
+  "kind": "ai",
+  "digest": {
+    "lead": "Async tools are now generally available on the Messages API, so Claude can keep working while a slow build or test run finishes; and Claude Code's sandbox no longer reads your saved SSH and cloud logins by default.",
+    "themes": [
+      "Async tools",
+      "Sandbox security",
+      "Enterprise controls"
+    ],
+    "summary": "Team and Enterprise members also get an Explore page for artifacts their coworkers share, and Claude Enterprise now honors Microsoft Purview sensitivity labels."
+  },
+  "tabs": {
+    "claude_code": {
+      "label": "Claude Code",
+      "stories": [
+        {
+          "id": "claude-code-001",
+          "headline": "Claude Code's sandbox stops reading your saved SSH and cloud logins by default",
+          "summary": "Sandboxed commands in the latest Claude Code release no longer read saved SSH, cloud and similar logins by default; allow one with `sandbox.filesystem.allowRead`, or all with `sandbox.credentials.preset` set to `\"none\"` [1]. The release also adds `customHeadersHelper` for gateways that need a short-lived token on each request [1].",
+          "key_points": [
+            "If a sandboxed command suddenly can't reach a server or cloud account, it's likely this change; allow the specific login with `sandbox.filesystem.allowRead` [1]",
+            "`claude -p` stops before continuing another account's or API key's session (rolling out); `--allow-account-switch` lets it continue [1]",
+            "Claude now asks before using a worktree of another repository, such as a submodule, that you haven't trusted [1]",
+            "Tools of claude.ai connectors your organization limits now ask before every use unless they have their own setting [1]",
+            "In auto mode, Claude is told to stop only the programs it started unless you ask otherwise [1]"
+          ],
+          "impact": "Scripts and agents that run in the sandbox and rely on SSH keys or cloud credentials may need an explicit allow rule after updating.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code 2.1.341 changelog",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21341",
+              "published_at": "2026-12-09T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "claude_ai": {
+      "label": "Claude.ai",
+      "stories": [
+        {
+          "id": "claude-ai-001",
+          "headline": "Async tools let Claude keep working while slow tools run",
+          "summary": "Async tools are generally available on the Messages API: your application can answer a slow tool call right away with a `tool_result` whose `status` is `\"running\"`, and send the real result later while Claude moves on to other work [1][2]. They are also in beta in Claude Managed Agents, where Claude and its subagents keep working and can answer your messages while tools run [1][2].",
+          "key_points": [
+            "Declare the new wait tool, and Claude calls it when it has nothing else to do until a result arrives [2]",
+            "Good fits are long test suites, large data analyses and searches across many documents, when Claude has other work to do meanwhile [1]",
+            "Also new in Managed Agents: permission policies for custom tools (`auto` or `always_ask`) and pausing an agent in self-hosted setups [2]"
+          ],
+          "impact": "For anyone building agents on the API, a 20-minute test run no longer has to stall the whole task.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Keep agents working while they wait for tools",
+              "url": "https://claude.com/resources/articles/async-tools",
+              "published_at": "2026-12-09T00:00:00.000Z"
+            },
+            {
+              "type": "blog",
+              "title": "Claude Platform release notes, December 9, 2026",
+              "url": "https://platform.claude.com/docs/en/release-notes/overview#december-9-2026",
+              "published_at": "2026-12-09T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-ai-002",
+          "headline": "Explore: find and build on artifacts your coworkers share",
+          "summary": "A new Explore page lets Team and Enterprise members find artifacts that coworkers share and use them or make their own version, and anyone can browse a public Explore page [1]. It is in beta on web and desktop, off by default on Enterprise, and the public page isn't available in the EU or UK [1].",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Find and build on artifacts your coworkers share",
+              "url": "https://claude.com/resources/articles/explore-artifacts",
+              "published_at": "2026-12-09T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-ai-003",
+          "headline": "Claude Enterprise now honors Microsoft Purview sensitivity labels",
+          "summary": "Claude Enterprise owners can choose Microsoft Purview sensitivity labels to block, so Claude won't act on labeled files and email in the Microsoft 365 connector or Claude for Excel, PowerPoint, Word and Outlook [1]. Uploads can be checked in real time with inference hooks, and the security center is now generally available [1].",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)",
+              "url": "https://claude.com/resources/articles/microsoft-purview-sensitivity-labels",
+              "published_at": "2026-12-09T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "community": {
+      "label": "Community",
+      "stories": []
+    },
+    "tips": {
+      "label": "Tips",
+      "stories": [
+        {
+          "id": "tip-2026-03-26-3",
+          "headline": "Use managed settings drop-in directory for team policy deployment",
+          "summary": "The new managed-settings.d/ directory allows multiple teams to deploy independent configuration fragments that automatically merge. This enables better organization of team-specific policies without conflicts.",
+          "actionable_steps": [
+            "Create a managed-settings.d/ directory alongside your managed-settings.json",
+            "Place individual team policy files in the directory (they merge alphabetically)",
+            "Name files with prefixes to control merge order (e.g., 01-team-a.json, 02-team-b.json)"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 10,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.81",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#2181",
+              "published_at": "2026-03-26T06:24:36.961Z"
+            }
+          ],
+          "created_at": "2026-03-26T06:24:56.786Z"
+        },
+        {
+          "id": "tip-2026-04-03-1",
+          "headline": "Use _meta annotation to prevent large MCP tool results from being truncated",
+          "summary": "Claude Code now supports preserving large tool results (like database schemas) up to 500K characters by adding a special metadata annotation. This prevents important data from being cut off during processing.",
+          "actionable_steps": [
+            "Add `_meta[\"anthropic/maxResultSizeChars\"]` annotation to your MCP tool result",
+            "Set the value to your desired character limit (up to 500,000)",
+            "Test with large results like database schemas to verify they pass through completely"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.91",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#2191",
+              "published_at": "2026-04-03T07:25:14.262Z"
+            }
+          ],
+          "created_at": "2026-04-03T07:25:28.584Z"
+        },
+        {
+          "id": "tip-2026-04-28-2",
+          "headline": "Use `claude plugin prune` to clean up orphaned plugin dependencies",
+          "summary": "Auto-installed plugin dependencies can accumulate over time, taking up disk space. The prune command removes dependencies that are no longer needed by any installed plugins.",
+          "actionable_steps": [
+            "Run `claude plugin prune` in your terminal",
+            "Alternatively, use `claude plugin uninstall --prune [plugin-name]` to uninstall a plugin and clean up its dependencies in one step"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 2,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.120",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21120",
+              "published_at": "2026-04-28T07:44:25.570Z"
+            }
+          ],
+          "created_at": "2026-04-28T07:44:45.297Z"
+        },
+        {
+          "id": "tip-2026-06-06-1",
+          "headline": "Configure fallback models for better reliability when primary model fails",
+          "summary": "Claude Code v2.1.166 introduced a fallbackModel setting that lets you specify up to three backup models that will be tried in order when your primary model is overloaded or unavailable. This prevents workflow interruptions during high-traffic periods.",
+          "actionable_steps": [
+            "Update Claude Code to version 2.1.166 or later",
+            "Add 'fallbackModel' setting to your configuration with up to 3 model names in priority order",
+            "Use '--fallback-model' flag when starting interactive sessions to apply fallbacks",
+            "Test the configuration by temporarily blocking access to your primary model"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 10,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.166",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21166",
+              "published_at": "2026-06-06T07:54:43.477Z"
+            }
+          ],
+          "created_at": "2026-06-06T07:54:56.589Z"
+        },
+        {
+          "id": "tip-2026-03-31-1",
+          "headline": "Set CLAUDE_CODE_NO_FLICKER=1 to eliminate screen flickering",
+          "summary": "This environment variable enables flicker-free alt-screen rendering with virtualized scrollback in Claude Code v2.1.88+. It provides a smoother visual experience when Claude Code switches between screen modes during long coding sessions.",
+          "actionable_steps": [
+            "Add 'export CLAUDE_CODE_NO_FLICKER=1' to your shell profile (.bashrc, .zshrc, etc.)",
+            "Restart your terminal or run 'source ~/.bashrc' to apply the change",
+            "Launch Claude Code to verify flicker-free rendering is active"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 2,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.88",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#2188",
+              "published_at": "2026-03-31T07:27:57.201Z"
+            }
+          ],
+          "created_at": "2026-03-31T07:28:07.414Z"
+        }
+      ]
+    }
+  }
+}
