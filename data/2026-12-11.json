@@ -1,0 +1,226 @@
+{
+  "date": "2026-12-11",
+  "generated_at": "2026-12-11T05:50:03.696595Z",
+  "kind": "ai",
+  "digest": {
+    "lead": "Claude Code can now resume workflows that failed or were stopped, and plan mode decides for itself when a plan is needed.",
+    "themes": [
+      "Workflows & plan mode",
+      "Multi-agent systems",
+      "Proactive agents"
+    ],
+    "summary": "Claude Duet, a proactive work agent, is out of research preview in more than 150 countries, though not yet in the EEA, UK or Switzerland. Anthropic research also looks at why teams of agents fail, and at how fast AI capabilities are accelerating."
+  },
+  "tabs": {
+    "claude_code": {
+      "label": "Claude Code",
+      "stories": [
+        {
+          "id": "claude-code-001",
+          "headline": "Resume failed or stopped workflows, and plan mode now decides when to plan",
+          "summary": "The latest Claude Code release lets you resume a workflow that failed or that you stopped by pressing `p` in `/workflows`; agents that already finished don't run again [1]. Plan mode changes too: Claude now decides whether to use the Explore and Plan agents, and suggests plan mode only when the right approach is unclear [1].",
+          "key_points": [
+            "After Claude asks you a question, other actions it had planned in the same reply no longer run; it decides again with your answer [1]",
+            "Auto memory can again act on a standing go-ahead you asked it to remember, such as \"always push after you commit\" [1]",
+            "Tool, permission and Stop hooks now receive the `model` and context window size [1]",
+            "Subscribers see a notice that fast mode draws from usage credits [1]",
+            "Shift-click selects text in fullscreen mode without dragging [1]"
+          ],
+          "impact": "Long workflow runs that hit an error no longer have to start over from scratch.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code 2.1.345 changelog",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21345",
+              "published_at": "2026-12-10T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-code-002",
+          "headline": "Why teams of agents fail, and what fixes it",
+          "summary": "Anthropic researchers looked at five classic kinds of collective failure from political economy, four of which they have seen in Anthropic's internal multi-agent systems, and tested institutional fixes in controlled reproductions [1]. Targeted, prescriptive directions to agents worked best, while incentive-based fixes such as money and peer sanctions often fell flat [1].",
+          "impact": "If you run many agents together, clear explicit instructions about who does what are more likely to help than clever incentive schemes.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "The political economy of multi-agent governance",
+              "url": "https://www.anthropic.com/research/multi-agent-governance",
+              "published_at": "2026-12-09T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "claude_ai": {
+      "label": "Claude.ai",
+      "stories": [
+        {
+          "id": "claude-ai-001",
+          "headline": "Claude Duet leaves research preview, with no waitlist",
+          "summary": "Claude Duet, a proactive agent for work that runs as a standalone app, is out of research preview and available in more than 150 countries on Pro, Max, Ultra and Team plans [1]. It checks connected tools such as email and calendar, picks up tasks without being asked, has its own cloud computer and browser, and sends a short brief every morning [1].",
+          "key_points": [
+            "Not yet available in the EEA, the UK or Switzerland; Anthropic says it is working to bring it there next [1]",
+            "It drafts in your apps while you stay in control of what gets sent [1]"
+          ],
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Work has a new rhythm with Claude Duet",
+              "url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
+              "published_at": "2026-12-10T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-ai-002",
+          "headline": "Economists on the acceleration in AI capabilities",
+          "summary": "A group of economists writing on Anthropic's research site examines the idea that AI is moving toward recursive self-improvement, and says evidence suggests AI may now be doubling Anthropic's overall rate of capabilities progress [1]. The authors note that the views are their own, not necessarily Anthropic's [1].",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Understanding the acceleration in AI capabilities",
+              "url": "https://www.anthropic.com/research/acceleration-in-ai-capabilities",
+              "published_at": "2026-12-10T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "community": {
+      "label": "Community",
+      "stories": []
+    },
+    "tips": {
+      "label": "Tips",
+      "stories": [
+        {
+          "id": "tip-2026-04-24-1",
+          "headline": "Configure persistent Claude Code settings using ~/.claude/settings.json",
+          "summary": "Claude Code now saves your /config preferences (theme, editor mode, verbose output) to a persistent file instead of resetting each session. This eliminates the need to reconfigure your preferences every time you start Claude Code.",
+          "actionable_steps": [
+            "Run Claude Code and use /config to set your preferred theme, editor mode, and other settings",
+            "Verify settings are saved to ~/.claude/settings.json file",
+            "Test persistence by restarting Claude Code and confirming settings remain"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 2,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.119",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21119",
+              "published_at": "2026-04-24T07:32:40.639Z"
+            }
+          ],
+          "created_at": "2026-04-24T07:32:59.167Z"
+        },
+        {
+          "id": "tip-2026-05-23-1",
+          "headline": "Use /usage command to track Claude Code resource consumption by category",
+          "summary": "The /usage command now provides detailed breakdowns of what's consuming your usage limits, including skills, subagents, plugins, and MCP server costs. This helps identify which features are driving your resource consumption for better optimization.",
+          "actionable_steps": [
+            "Type /usage in Claude Code",
+            "Review the per-category breakdown showing skills, subagents, plugins, and MCP-server costs",
+            "Identify high-usage categories to optimize your workflow"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 2,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.149",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21149",
+              "published_at": "2026-05-23T07:45:40.907Z"
+            }
+          ],
+          "created_at": "2026-05-23T07:45:56.432Z"
+        },
+        {
+          "id": "tip-2026-07-17-1",
+          "headline": "Use /fork to spin off background sessions without blocking your work",
+          "summary": "The /fork command now copies your current conversation into a separate background session visible in `claude agents`, letting you explore an alternate path while continuing your main session. The old in-session subagent behavior is now handled by the separate `/subtask` command.",
+          "actionable_steps": [
+            "Run `/fork` in an active Claude Code session to create a background copy of the conversation",
+            "Check `claude agents` to view and manage the forked session as its own row",
+            "Use `/subtask` instead if you want the old in-session subagent launch behavior"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.212",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21212",
+              "published_at": "2026-07-17T09:01:27.993Z"
+            }
+          ],
+          "created_at": "2026-07-17T09:01:49.469Z"
+        },
+        {
+          "id": "tip-2026-07-26-1",
+          "headline": "Enable strict network allowlisting for sandboxed commands",
+          "summary": "The new sandbox.network.strictAllowlist setting silently denies requests to non-allowlisted hosts instead of prompting, which tightens security for automated or unattended Claude Code runs. This is useful for CI/CD or agentic workflows where you don't want interactive approval prompts.",
+          "actionable_steps": [
+            "Open your Claude Code settings file (project or global)",
+            "Add the sandbox.network.strictAllowlist key set to true",
+            "Define your allowed hosts list to ensure required domains aren't blocked",
+            "Test a sandboxed command to confirm non-allowlisted hosts are denied silently"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 15,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.219",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21219",
+              "published_at": "2026-07-26T09:05:39.916Z"
+            }
+          ],
+          "created_at": "2026-07-26T09:05:51.398Z"
+        },
+        {
+          "id": "tip-2026-05-28-1",
+          "headline": "Use CLAUDE.md files to provide persistent context for your projects",
+          "summary": "CLAUDE.md files let you give Claude permanent instructions and context about your project that persist across conversations. Claude automatically loads these files when working in your codebase, eliminating the need to repeatedly explain project structure and conventions.",
+          "actionable_steps": [
+            "Create a CLAUDE.md file in your project root directory",
+            "Write clear instructions about your project's structure, conventions, and requirements",
+            "Add import statements for additional context files if needed"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 10,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code Docs: Hooks",
+              "url": "https://docs.anthropic.com/en/docs/claude-code/hooks",
+              "published_at": "2026-05-28T08:16:08.919Z"
+            }
+          ],
+          "created_at": "2026-05-28T08:16:26.129Z"
+        }
+      ]
+    }
+  }
+}
