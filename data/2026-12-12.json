@@ -1,0 +1,195 @@
+{
+  "date": "2026-12-12",
+  "generated_at": "2026-12-12T05:49:55.343353Z",
+  "kind": "ai",
+  "digest": {
+    "lead": "Claude Code's sandbox now keeps Claude Code's own program read-only, and OpenTelemetry marks failed turns as errors, which can change what your dashboards and alerts count.",
+    "themes": [
+      "Sandbox",
+      "Observability",
+      "Defensive security"
+    ],
+    "summary": "Anthropic's cybersecurity lead also lays out steps security teams can take now against AI-enabled attacks. A quiet day otherwise."
+  },
+  "tabs": {
+    "claude_code": {
+      "label": "Claude Code",
+      "stories": [
+        {
+          "id": "claude-code-001",
+          "headline": "Claude Code's sandbox protects its own program, and OpenTelemetry flags failed turns",
+          "summary": "The latest release keeps Claude Code's own program read-only inside the sandbox on macOS and Linux; if your project installs Claude Code or the Agent SDK, run `npm ci` or update that package outside the sandbox [1]. OpenTelemetry spans now carry `error.type`, request settings and tool names, and failed turns get the status error [1].",
+          "key_points": [
+            "Check dashboards and alerts that count error spans: failed turns are now marked as errors [1]",
+            "`claude mcp get` hides secret header and environment values, so scripts that read them now get `[REDACTED]` [1]",
+            "`claude -p` exits with 1 instead of 0 when a skill or custom command can't build its prompt [1]",
+            "Auto mode now checks Claude's edits to scripts that your `PreToolUse` and `PermissionRequest` hooks run [1]",
+            "On macOS, `sandbox.allowNewRepositories` lets sandboxed commands clone or create git repositories inside your project [1]"
+          ],
+          "impact": "Several small behavior changes can break scripts and monitoring that relied on the old exit codes, span statuses or unredacted values.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code 2.1.346 changelog",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21346",
+              "published_at": "2026-12-11T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "claude_ai": {
+      "label": "Claude.ai",
+      "stories": [
+        {
+          "id": "claude-ai-001",
+          "headline": "Anthropic's security lead on giving defenders the advantage",
+          "summary": "Anthropic Cybersecurity Lead Michael Moore shares steps security teams can take now to defend against AI-enabled attacks, and argues that AI will favor defenders in the long run because they know their own systems and can close gaps first [1]. The post, the first in a series, notes that many gaps AI now finds have been there all along and can be closed by tightening existing controls [1].",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Giving defenders the advantage in the AI transition",
+              "url": "https://claude.com/resources/articles/giving-defenders-the-advantage-in-the-ai-transition",
+              "published_at": "2026-12-11T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "community": {
+      "label": "Community",
+      "stories": []
+    },
+    "tips": {
+      "label": "Tips",
+      "stories": [
+        {
+          "id": "tip-2026-05-07-1",
+          "headline": "Use CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN to keep conversation in terminal scrollback",
+          "summary": "Claude Code normally uses a fullscreen alternate-screen renderer that clears when you exit. Setting this environment variable keeps your conversation in your terminal's native scrollback buffer, making it easier to review past interactions after closing Claude Code.",
+          "actionable_steps": [
+            "Set the environment variable: export CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1",
+            "Launch Claude Code as normal",
+            "Your conversation will now remain in terminal scrollback when you exit"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 2,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.132",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21132",
+              "published_at": "2026-05-07T07:52:29.358Z"
+            }
+          ],
+          "created_at": "2026-05-07T07:52:41.155Z"
+        },
+        {
+          "id": "tip-2026-05-27-4",
+          "headline": "Set up MCP servers to extend Claude's capabilities",
+          "summary": "Model Context Protocol (MCP) servers allow Claude to connect to external services like databases, APIs, and monitoring tools. This dramatically expands what Claude can do beyond just code editing.",
+          "actionable_steps": [
+            "Create or locate a `.mcp.json` file in your project",
+            "Add server configuration with connection details",
+            "Install the MCP server using Claude Code's MCP management",
+            "Verify the connection and test available tools"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 15,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code Docs: Mcp",
+              "url": "https://docs.anthropic.com/en/docs/claude-code/mcp",
+              "published_at": "2026-05-27T08:15:51.352Z"
+            }
+          ],
+          "created_at": "2026-05-27T08:16:08.822Z"
+        },
+        {
+          "id": "tip-2026-07-05-3",
+          "headline": "Ensure disabledMcpServers/enabledMcpServers are arrays in .claude.json",
+          "summary": "A startup crash occurred when these fields were set to non-array values in .claude.json. Setting them correctly as arrays avoids this crash after upgrading Claude Code.",
+          "actionable_steps": [
+            "Open your .claude.json file",
+            "Check the `disabledMcpServers` and `enabledMcpServers` fields",
+            "Ensure both are formatted as arrays (e.g., `[]` or `[\"server1\"]`), not strings or objects"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 3,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code Docs: Mcp",
+              "url": "https://docs.anthropic.com/en/docs/claude-code/mcp",
+              "published_at": "2026-07-05T11:04:18.452Z"
+            }
+          ],
+          "created_at": "2026-07-05T11:04:26.651Z"
+        },
+        {
+          "id": "tip-2026-07-12-1",
+          "headline": "Use /doctor to trim bloated CLAUDE.md files",
+          "summary": "Claude Code's /doctor command now checks checked-in CLAUDE.md files and proposes cutting content that Claude could already derive from the codebase itself. This keeps context files lean and avoids redundant instructions that waste context window space.",
+          "actionable_steps": [
+            "Run `/doctor` in Claude Code within your project",
+            "Review the suggested trims to your checked-in CLAUDE.md file",
+            "Accept or reject each proposed cut based on whether the content is truly derivable from the codebase"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.206",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21206",
+              "published_at": "2026-07-12T08:56:25.816Z"
+            }
+          ],
+          "created_at": "2026-07-12T08:56:37.604Z"
+        },
+        {
+          "id": "tip-2026-04-02-1",
+          "headline": "Use /powerup command to learn Claude Code features interactively",
+          "summary": "Claude Code v2.1.90 introduced the /powerup command that provides interactive lessons with animated demos to help you learn Claude Code features. This is particularly useful for new users who want to quickly understand the tool's capabilities through hands-on tutorials.",
+          "actionable_steps": [
+            "Update Claude Code to version 2.1.90 or later",
+            "Type `/powerup` in the Claude Code interface",
+            "Follow the interactive lessons and animated demos to learn features"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.90",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#2190",
+              "published_at": "2026-04-02T07:26:58.752Z"
+            }
+          ],
+          "created_at": "2026-04-02T07:27:10.976Z"
+        }
+      ]
+    }
+  }
+}
