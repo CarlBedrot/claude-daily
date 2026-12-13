@@ -1916,6 +1916,33 @@
         }
       ],
       "created_at": "2026-12-07T05:48:34.570617Z"
+    },
+    {
+      "id": "tip-2026-12-13-1",
+      "headline": "Write specific prompts, and say \"be ambitious\" when you want the full version",
+      "summary": "Anthropic's best practices recommend naming the file, the symptom and what \"fixed\" looks like up front. Phrases like \"think step by step\" don't raise effort, but \"be ambitious\" helps because it tells Claude the scope you want, which it can't see [1].",
+      "actionable_steps": [
+        "Instead of \"fix the login bug\", say where to look, what the symptom is, and to write a failing test before fixing it",
+        "Hand over what you have: `@` a file, paste a screenshot, or pipe output with `cat error.log | claude -p \"what's going on here\"`",
+        "If you prefer one of two reasonable approaches, say so up front",
+        "Add \"be ambitious\" with the specifics (empty and error states, keyboard navigation) when you want more than the smallest working version",
+        "Use the effort level, not prompt wording, to control how hard Claude thinks"
+      ],
+      "difficulty": "beginner",
+      "estimated_minutes": 5,
+      "author": {
+        "name": "Anthropic",
+        "role": "Official documentation"
+      },
+      "sources": [
+        {
+          "type": "blog",
+          "title": "Best practices for Claude Code: Write a specific prompt",
+          "url": "https://code.claude.com/docs/en/best-practices#write-a-specific-prompt",
+          "published_at": "2026-12-13T00:00:00.000Z"
+        }
+      ],
+      "created_at": "2026-12-13T05:50:21.180471Z"
     }
   ]
 }
