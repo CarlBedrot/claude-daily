@@ -1,0 +1,158 @@
+{
+  "date": "2026-12-13",
+  "generated_at": "2026-12-13T05:50:21.180471Z",
+  "kind": "ai",
+  "digest": {
+    "lead": "A quiet Sunday: no new Claude Code release or Anthropic announcement since Friday.",
+    "themes": [
+      "Quiet day"
+    ],
+    "summary": "Today's tip, from Anthropic's best practices: how to write prompts that save you a round of corrections, and when \"be ambitious\" actually helps."
+  },
+  "tabs": {
+    "claude_code": {
+      "label": "Claude Code",
+      "stories": []
+    },
+    "claude_ai": {
+      "label": "Claude.ai",
+      "stories": []
+    },
+    "community": {
+      "label": "Community",
+      "stories": []
+    },
+    "tips": {
+      "label": "Tips",
+      "stories": [
+        {
+          "id": "tip-2026-12-13-1",
+          "headline": "Write specific prompts, and say \"be ambitious\" when you want the full version",
+          "summary": "Anthropic's best practices recommend naming the file, the symptom and what \"fixed\" looks like up front. Phrases like \"think step by step\" don't raise effort, but \"be ambitious\" helps because it tells Claude the scope you want, which it can't see [1].",
+          "actionable_steps": [
+            "Instead of \"fix the login bug\", say where to look, what the symptom is, and to write a failing test before fixing it",
+            "Hand over what you have: `@` a file, paste a screenshot, or pipe output with `cat error.log | claude -p \"what's going on here\"`",
+            "If you prefer one of two reasonable approaches, say so up front",
+            "Add \"be ambitious\" with the specifics (empty and error states, keyboard navigation) when you want more than the smallest working version",
+            "Use the effort level, not prompt wording, to control how hard Claude thinks"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Best practices for Claude Code: Write a specific prompt",
+              "url": "https://code.claude.com/docs/en/best-practices#write-a-specific-prompt",
+              "published_at": "2026-12-13T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "tip-2026-05-29-1",
+          "headline": "Use /effort xhigh command for complex tasks requiring maximum processing power",
+          "summary": "Claude Code v2.1.154 introduced the /effort xhigh command which enables high-effort processing mode for challenging tasks. This mode is now the default in Opus 4.8 and provides enhanced problem-solving capabilities for complex coding challenges.",
+          "actionable_steps": [
+            "Type /effort xhigh at the beginning of your prompt or conversation",
+            "Present your most challenging coding task or problem",
+            "Allow Claude to process with maximum effort for better results"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 2,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.154",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21154",
+              "published_at": "2026-05-29T08:14:31.545Z"
+            }
+          ],
+          "created_at": "2026-05-29T08:14:47.087Z"
+        },
+        {
+          "id": "tip-2026-05-27-3",
+          "headline": "Configure `disallowed-tools` in skill frontmatter to restrict model access",
+          "summary": "You can prevent Claude from using specific tools while a skill is active by declaring them in the skill's frontmatter. This gives you fine-grained control over tool availability during skill execution.",
+          "actionable_steps": [
+            "Open your skill file",
+            "Add `disallowed-tools: [\"tool1\", \"tool2\"]` to the frontmatter section",
+            "Save the file and reload skills with `/reload-skills`",
+            "Test that the specified tools are unavailable when the skill is active"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code Docs: Overview",
+              "url": "https://docs.anthropic.com/en/docs/claude-code/overview",
+              "published_at": "2026-05-27T08:15:51.205Z"
+            }
+          ],
+          "created_at": "2026-05-27T08:16:08.822Z"
+        },
+        {
+          "id": "tip-2026-05-22-1",
+          "headline": "Pin Claude Code sessions to keep them alive during idle periods",
+          "summary": "Pinned sessions in Claude Code now persist even when not actively used and are only terminated under memory pressure after non-pinned sessions are closed first. This prevents losing your work context during breaks or when switching between tasks.",
+          "actionable_steps": [
+            "Open Claude Code and start an agents session",
+            "Press Ctrl+T to pin the current session",
+            "The session will now remain active even during idle periods"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 1,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.147",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21147",
+              "published_at": "2026-05-22T08:05:02.020Z"
+            }
+          ],
+          "created_at": "2026-05-22T08:05:13.276Z"
+        },
+        {
+          "id": "tip-2026-05-01-1",
+          "headline": "Use claude project purge to clean up Claude Code project state",
+          "summary": "The new purge command removes all Claude Code artifacts for a project including transcripts, tasks, file history, and config entries. This is useful for cleaning up projects or starting fresh without manual file deletion.",
+          "actionable_steps": [
+            "Run 'claude project purge [path]' to delete all Claude Code state for a project",
+            "Use '--dry-run' flag first to preview what will be deleted",
+            "Add '-y' or '--yes' to skip confirmation prompts, or '-i' for interactive mode"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 2,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.126",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21126",
+              "published_at": "2026-05-01T07:42:32.347Z"
+            }
+          ],
+          "created_at": "2026-05-01T07:42:46.183Z"
+        }
+      ]
+    }
+  }
+}
