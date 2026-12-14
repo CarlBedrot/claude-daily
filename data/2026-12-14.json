@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-14",
+  "generated_at": "2026-12-14T05:49:58.916808Z",
+  "kind": "ai",
+  "digest": {
+    "lead": "A quiet start to the week: no new Claude Code release or Anthropic announcement since Friday.",
+    "themes": [
+      "Quiet day"
+    ],
+    "summary": "Today's tip, from Anthropic's best practices: when a task is still fuzzy, let Claude interview you until it can write the spec."
+  },
+  "tabs": {
+    "claude_code": {
+      "label": "Claude Code",
+      "stories": []
+    },
+    "claude_ai": {
+      "label": "Claude.ai",
+      "stories": []
+    },
+    "community": {
+      "label": "Community",
+      "stories": []
+    },
+    "tips": {
+      "label": "Tips",
+      "stories": [
+        {
+          "id": "tip-2026-12-14-1",
+          "headline": "Not sure what you want yet? Have Claude interview you into a spec",
+          "summary": "Anthropic's best practices suggest letting Claude ask the questions when a task is still fuzzy: it interviews you with multiple-choice questions until the answers add up to a spec, then writes it to a file you build from in a fresh session [1].",
+          "actionable_steps": [
+            "Prompt: \"I want to add <feature> but haven't thought it through yet. Interview me until you could write the spec, then write it to SPEC.md.\"",
+            "Answer its questions about the parts you haven't pinned down, such as limits, edge cases and what's out of scope",
+            "Start a fresh session to build from SPEC.md, so the build begins with clean context and a written definition of done",
+            "Point the reviewer at SPEC.md later to check every requirement was implemented"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Best practices for Claude Code: Brainstorm with Claude first",
+              "url": "https://code.claude.com/docs/en/best-practices#brainstorm-with-claude-first",
+              "published_at": "2026-12-14T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "tip-2026-04-16-1",
+          "headline": "Use `/tui fullscreen` for flicker-free Claude Code rendering",
+          "summary": "The `/tui fullscreen` command switches Claude Code to a flicker-free rendering mode within the same conversation. This improves visual stability and reduces screen flicker during interactions.",
+          "actionable_steps": [
+            "Open Claude Code",
+            "Type `/tui fullscreen` in the conversation",
+            "Press Enter to activate flicker-free rendering mode"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 1,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.110",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21110",
+              "published_at": "2026-04-16T07:29:41.642Z"
+            }
+          ],
+          "created_at": "2026-04-16T07:29:58.901Z"
+        },
+        {
+          "id": "tip-2026-05-21-1",
+          "headline": "Use `/code-review` with effort levels for better code analysis",
+          "summary": "The `/simplify` command has been renamed to `/code-review` and now accepts optional effort levels like 'high' for more thorough analysis. This gives you better control over how deeply Claude examines your code for potential improvements.",
+          "actionable_steps": [
+            "Replace any existing `/simplify` commands with `/code-review`",
+            "Add effort levels like `/code-review high` for more thorough analysis",
+            "Use `/code-review low` for quick reviews or `/code-review medium` for standard analysis"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 2,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.146",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21146",
+              "published_at": "2026-05-21T08:10:25.551Z"
+            }
+          ],
+          "created_at": "2026-05-21T08:10:38.448Z"
+        },
+        {
+          "id": "tip-curated-podcast-ai-daily-brief",
+          "created_at": "2026-07-05T11:50:00Z",
+          "headline": "Podcast: The AI Daily Brief keeps you current in 20 minutes a day",
+          "summary": "The AI Daily Brief by Nathaniel Whittemore delivers daily news analysis on everything AI — from new model releases and agent tooling to the practical questions of how AI changes work. A good audio companion to this site: listen on the commute, then dig into the Claude-specific details here.",
+          "author": {
+            "name": "Nathaniel Whittemore",
+            "role": "Host, The AI Daily Brief"
+          },
+          "actionable_steps": [
+            "Search for 'The AI Daily Brief' in your podcast app (Apple Podcasts, Spotify) or visit aidailybrief.ai",
+            "Episodes are ~20 minutes — fits a commute or coffee break",
+            "The headline segment covers the day's biggest story; stay for the analysis"
+          ],
+          "sources": [
+            {
+              "type": "blog",
+              "title": "The AI Daily Brief — official site",
+              "url": "https://aidailybrief.ai/",
+              "published_at": "2026-07-05T00:00:00Z"
+            }
+          ]
+        },
+        {
+          "id": "tip-2026-04-15-1",
+          "headline": "Use ENABLE_PROMPT_CACHING_1H to extend prompt cache duration",
+          "summary": "Setting this environment variable enables 1-hour prompt cache TTL instead of the default, which can reduce API costs and improve response times for longer coding sessions. This works across API key, Bedrock, Vertex, and Foundry deployments.",
+          "actionable_steps": [
+            "Set the environment variable ENABLE_PROMPT_CACHING_1H=true in your system or deployment configuration",
+            "Restart Claude Code to apply the new caching setting",
+            "Monitor your usage to verify extended caching is working"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 2,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.108",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21108",
+              "published_at": "2026-04-15T07:29:39.027Z"
+            }
+          ],
+          "created_at": "2026-04-15T07:29:51.069Z"
+        }
+      ]
+    }
+  }
+}
