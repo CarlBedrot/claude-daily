@@ -1943,6 +1943,32 @@
         }
       ],
       "created_at": "2026-12-13T05:50:21.180471Z"
+    },
+    {
+      "id": "tip-2026-12-14-1",
+      "headline": "Not sure what you want yet? Have Claude interview you into a spec",
+      "summary": "Anthropic's best practices suggest letting Claude ask the questions when a task is still fuzzy: it interviews you with multiple-choice questions until the answers add up to a spec, then writes it to a file you build from in a fresh session [1].",
+      "actionable_steps": [
+        "Prompt: \"I want to add <feature> but haven't thought it through yet. Interview me until you could write the spec, then write it to SPEC.md.\"",
+        "Answer its questions about the parts you haven't pinned down, such as limits, edge cases and what's out of scope",
+        "Start a fresh session to build from SPEC.md, so the build begins with clean context and a written definition of done",
+        "Point the reviewer at SPEC.md later to check every requirement was implemented"
+      ],
+      "difficulty": "beginner",
+      "estimated_minutes": 15,
+      "author": {
+        "name": "Anthropic",
+        "role": "Official documentation"
+      },
+      "sources": [
+        {
+          "type": "blog",
+          "title": "Best practices for Claude Code: Brainstorm with Claude first",
+          "url": "https://code.claude.com/docs/en/best-practices#brainstorm-with-claude-first",
+          "published_at": "2026-12-14T00:00:00.000Z"
+        }
+      ],
+      "created_at": "2026-12-14T05:49:58.916808Z"
     }
   ]
 }
