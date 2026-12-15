@@ -1,0 +1,237 @@
+{
+  "date": "2026-12-15",
+  "generated_at": "2026-12-15T05:50:01.537724Z",
+  "kind": "ai",
+  "digest": {
+    "lead": "Claude Code's new `/eval-builder` tests `/code-review` against your past pull requests, so you can see whether a REVIEW.md change actually helps; and you can now ask Claude to build widgets for your phone's Home Screen.",
+    "themes": [
+      "Code review evals",
+      "Phone widgets",
+      "Model routing"
+    ],
+    "summary": "Claude Enterprise also gets an Auto model router in beta that picks Haiku, Sonnet or Opus per chat, and Anthropic's forward deployed engineers explain why agent projects stall on infrastructure rather than on the agent."
+  },
+  "tabs": {
+    "claude_code": {
+      "label": "Claude Code",
+      "stories": [
+        {
+          "id": "claude-code-001",
+          "headline": "/eval-builder tests /code-review on your past pull requests",
+          "summary": "The latest Claude Code release adds `/eval-builder` (beta on paid plans), which tests `/code-review` on your past pull requests so you can see whether a REVIEW.md change helps [1]. When auto mode blocks an action and Claude stops, you now get a prompt to allow it: `ctrl+x y` always allows a terminal command, `ctrl+x o` allows it once [1].",
+          "key_points": [
+            "A new check on macOS, Linux and WSL refuses to `rm` your home folder, the whole disk or a top-level system folder, even inside a script [1]",
+            "Skills from MCP servers (beta) now work on Bedrock, Vertex, Foundry and other clouds when an admin enables them [1]",
+            "MCP tasks (long-running tool calls) now run in forks and in subagents in VS Code and Claude Desktop [1]",
+            "`/desktop` and `claude --desktop` work for people signed in with an API key or a Console account [1]",
+            "Claude's Artifact tool can now search your artifacts by title [1]"
+          ],
+          "impact": "If you tune REVIEW.md for your team, you can now measure the effect on real past PRs instead of guessing.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code 2.1.347 changelog",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21347",
+              "published_at": "2026-12-14T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "claude_ai": {
+      "label": "Claude.ai",
+      "stories": [
+        {
+          "id": "claude-ai-001",
+          "headline": "Build your own phone widgets with Claude",
+          "summary": "You can now ask Claude to build custom widgets for your iPhone, iPad or Android Home Screen, in beta on Pro, Max and Ultra plans [1]. Describe what you want to see, let Claude pull in details from a connected app, and add the widget alongside your other apps [1].",
+          "key_points": [
+            "Example prompt: \"Make me a Home Screen widget with my next meeting, what I need to know for it, and a button to join.\" [1]",
+            "Update the Claude app to get started [1]"
+          ],
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Make your own phone widgets with Claude",
+              "url": "https://claude.com/resources/articles/make-widgets",
+              "published_at": "2026-12-14T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-ai-002",
+          "headline": "Claude Enterprise gets an Auto model router",
+          "summary": "A model router is in beta for Claude Enterprise: once an admin turns it on, Auto becomes the default in the model picker and Claude reads the first message of each new chat to choose Haiku 5.5, Sonnet 5.5 or Opus 5.5 and an effort level [1].",
+          "impact": "Lets organizations balance cost and capability without training every user on which model to pick.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Introducing a model router for Claude Enterprise",
+              "url": "https://claude.com/resources/articles/auto-model-router",
+              "published_at": "2026-12-14T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-ai-003",
+          "headline": "Why enterprise agent projects stall on infrastructure, not the agent",
+          "summary": "Anthropic's forward deployed engineers say agent projects are rarely delayed by the agent itself but by data, access and infrastructure owned by other teams: 14 of 15 engineers asked said the needed infrastructure wasn't in place when work began [1]. They define production-ready as one governed route to systems, a transcript of every run, and quality evals on realistic business data [1].",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Don't let infrastructure slow down your agent build",
+              "url": "https://claude.com/resources/articles/dont-let-infrastructure-slow-down-your-agent-build",
+              "published_at": "2026-12-14T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-ai-004",
+          "headline": "Claude Partner Network launches a reseller program in Japan and Korea",
+          "summary": "Anthropic launched a reseller program for the Claude Partner Network in Japan and Korea with nine initial partners, including NEC, Nomura Research Institute, Samsung SDS and LG CNS [1]. Resellers sell Claude and hold the commercial relationship, so businesses can buy in local languages and currencies through existing contracts [1].",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Introducing the reseller program for the Claude Partner Network",
+              "url": "https://claude.com/resources/articles/introducing-reseller-program",
+              "published_at": "2026-12-14T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "community": {
+      "label": "Community",
+      "stories": []
+    },
+    "tips": {
+      "label": "Tips",
+      "stories": [
+        {
+          "id": "tip-2026-03-27-1",
+          "headline": "Use environment variables to configure MCP server settings in Claude Code",
+          "summary": "Claude Code v2.1.85 introduced CLAUDE_CODE_MCP_SERVER_NAME and CLAUDE_CODE_MCP_SERVER_URL environment variables for MCP headersHelper scripts. This allows a single helper script to serve multiple MCP servers, simplifying configuration management.",
+          "actionable_steps": [
+            "Set the CLAUDE_CODE_MCP_SERVER_NAME environment variable to your desired server name",
+            "Set the CLAUDE_CODE_MCP_SERVER_URL environment variable to your MCP server URL",
+            "Update your MCP headersHelper scripts to use these variables instead of hardcoded values"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 10,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.85",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#2185",
+              "published_at": "2026-03-27T07:23:38.539Z"
+            }
+          ],
+          "created_at": "2026-03-27T07:23:51.062Z"
+        },
+        {
+          "id": "tip-2026-04-23-1",
+          "headline": "Use visual mode in Claude Code for text selection and editing",
+          "summary": "Claude Code now supports vim-style visual mode (v) and visual-line mode (V) for selecting and manipulating text. This enables more efficient text editing workflows similar to vim editors.",
+          "actionable_steps": [
+            "Press 'v' to enter visual mode for character-by-character selection",
+            "Press 'V' to enter visual-line mode for line-by-line selection",
+            "Use standard vim operators on your selected text"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.118",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21118",
+              "published_at": "2026-04-23T07:30:08.080Z"
+            }
+          ],
+          "created_at": "2026-04-23T07:30:24.917Z"
+        },
+        {
+          "id": "tip-2026-04-14-1",
+          "headline": "Use the path parameter with EnterWorktree to switch between git worktrees",
+          "summary": "The EnterWorktree tool now accepts a path parameter that lets you switch into existing worktrees of your current repository. This makes it easier to work with multiple branches or feature development in parallel without switching repositories.",
+          "actionable_steps": [
+            "Identify the worktree path you want to switch to in your current repository",
+            "Use the EnterWorktree tool with the path parameter: `EnterWorktree(path=\"/path/to/your/worktree\")`",
+            "Verify you're in the correct worktree by checking the current branch or directory"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 2,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.105",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21105",
+              "published_at": "2026-04-14T07:29:33.318Z"
+            }
+          ],
+          "created_at": "2026-04-14T07:29:49.280Z"
+        },
+        {
+          "id": "tip-2026-05-20-1",
+          "headline": "Use `claude agents --json` to integrate Claude sessions with external tools",
+          "summary": "The new JSON output format allows you to programmatically access live Claude session information. This enables integration with terminal multiplexers like tmux, status bars, and custom session management tools.",
+          "actionable_steps": [
+            "Run `claude agents --json` in your terminal to see the JSON output format",
+            "Parse the JSON output in your scripts to extract session information",
+            "Integrate the JSON data with tools like tmux-resurrect or custom status bars",
+            "Set up automated session monitoring or management based on the structured data"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 15,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.145",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21145",
+              "published_at": "2026-05-20T08:07:02.323Z"
+            }
+          ],
+          "created_at": "2026-05-20T08:07:19.268Z"
+        },
+        {
+          "id": "tip-003",
+          "created_at": "2026-03-08T00:00:00Z",
+          "headline": "Use Claude's extended thinking for complex architectural decisions",
+          "summary": "When asking Claude to make non-trivial design choices — like choosing between patterns, structuring a new module, or planning a migration — enabling extended thinking produces significantly better results. Claude will reason through trade-offs before committing to an approach, catching issues that quick responses miss.",
+          "author": {
+            "name": "Community",
+            "role": "r/ClaudeAI contributors"
+          },
+          "actionable_steps": [
+            "For architecture questions, ask Claude to 'think through the trade-offs' explicitly",
+            "Use Claude Code's plan mode (shift+tab) for multi-step tasks that need careful reasoning",
+            "Review Claude's reasoning in extended thinking to catch flawed assumptions early"
+          ],
+          "sources": [
+            {
+              "type": "reddit",
+              "title": "Tips for getting better architectural advice from Claude",
+              "url": "https://www.reddit.com/r/ClaudeAI/comments/example",
+              "published_at": "2025-07-15T00:00:00Z"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
