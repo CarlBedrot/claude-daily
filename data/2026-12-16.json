@@ -1,0 +1,236 @@
+{
+  "date": "2026-12-16",
+  "generated_at": "2026-12-16T05:49:59.177931Z",
+  "kind": "ai",
+  "digest": {
+    "lead": "Claude Code no longer treats auto memory's MEMORY.md as strict instructions, so rules that must always hold now belong in CLAUDE.md; and `/code-review` hides minor findings by default on Opus 5.5 and Fable.",
+    "themes": [
+      "Memory & instructions",
+      "Code review",
+      "Platform changes"
+    ],
+    "summary": "Salesforce in Claude is generally available, Claude Science moves into Claude on web and desktop, and the latest Anthropic Economic Index finds faster productivity growth in AI-exposed industries but no visible effect on jobs or wages yet."
+  },
+  "tabs": {
+    "claude_code": {
+      "label": "Claude Code",
+      "stories": [
+        {
+          "id": "claude-code-001",
+          "headline": "Auto memory is no longer strict instructions, and /code-review hides minor findings",
+          "summary": "In the latest Claude Code release, `MEMORY.md` from auto memory is no longer presented to Claude as instructions it must follow exactly; put strict rules in `CLAUDE.md` instead [1]. `/code-review` on Opus 5.5 and Fable below max effort now looks for missed bugs and hides minor findings, which `--include-nits` or `--include-pre-existing` bring back [1].",
+          "key_points": [
+            "Move any must-follow rules from MEMORY.md to CLAUDE.md [1]",
+            "`UserPromptSubmit` hooks now receive `attachments`: the images and documents sent with a prompt [1]",
+            "VS Code and `claude -p` now stop before a Claude plan's chat continues on a Console API key; use `/fork` or `--allow-account-switch` to go on [1]",
+            "In `claude -p` and piped runs, `!` shell lines in skills that use piped arguments are left for Claude to run rather than executed directly [1]",
+            "The Artifact tool can publish pages and files up to 23 MiB [1]"
+          ],
+          "impact": "If you relied on auto memory to enforce rules, check them now: only CLAUDE.md is treated as instructions to follow exactly.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code 2.1.348 changelog",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21348",
+              "published_at": "2026-12-15T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "claude_ai": {
+      "label": "Claude.ai",
+      "stories": [
+        {
+          "id": "claude-ai-001",
+          "headline": "Salesforce in Claude is generally available",
+          "summary": "A Salesforce in Claude plugin, built with Salesforce, brings a seller's accounts, opportunities and pipeline into Claude under their existing Salesforce permissions, with 37 skills for account research, call prep, pipeline review and CRM updates [1]. Claude updates Salesforce once the seller approves, and a Slack connector covers deal-channel summaries [1].",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Bringing Salesforce into Claude",
+              "url": "https://claude.com/resources/articles/salesforce-in-claude",
+              "published_at": "2026-12-15T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-ai-002",
+          "headline": "Claude Science moves into Claude on web and desktop",
+          "summary": "Claude Science is moving from a standalone app into Claude on web and desktop, keeping its core features: searching scientific databases, running hours-long analyses and GPU jobs on your own clusters, and producing reproducible figures with the code that made them [1]. On Team and Enterprise plans, you can now share work so colleagues can pick up where you left off [1].",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Making Claude Science easier to use and share",
+              "url": "https://claude.com/resources/articles/claude-science-easier-to-use-and-share",
+              "published_at": "2026-12-15T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-ai-003",
+          "headline": "Economic Index: productivity up in AI-exposed industries, no visible effect on jobs yet",
+          "summary": "Anthropic's latest Economic Index report finds labor productivity growing faster in the industries most exposed to AI, though AI is likely not the only cause, while unemployment and wage gaps between more and less exposed jobs have held steady [1]. Workers interviewed say AI could do 44% of their tasks entirely on its own, up from 36% in April [1].",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Anthropic Economic Index report: Undercurrents",
+              "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+              "published_at": "2026-12-15T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-ai-004",
+          "headline": "Platform heads-up: Terraform provider breaking changes and stricter Managed Agents sandboxes",
+          "summary": "The latest Claude Platform Terraform provider release has breaking changes: some arguments and attributes are now objects, and setting one as a string stops `terraform plan` [1]. The Claude API has also started rejecting more calls from Managed Agents cloud sandboxes with limited network access, such as calls using another organization's API key [1].",
+          "impact": "Check your Terraform configs before upgrading the provider, and any Managed Agents that call the API from a limited sandbox.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Platform release notes, December 15, 2026",
+              "url": "https://platform.claude.com/docs/en/release-notes/overview#december-15-2026",
+              "published_at": "2026-12-15T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "community": {
+      "label": "Community",
+      "stories": []
+    },
+    "tips": {
+      "label": "Tips",
+      "stories": [
+        {
+          "id": "tip-2026-04-01-1",
+          "headline": "Use defer permission in PreToolUse hooks to pause headless sessions",
+          "summary": "You can now pause headless Claude Code sessions at tool calls and resume them later with permission evaluation. This allows for better control over automated workflows that need human approval.",
+          "actionable_steps": [
+            "Set up a PreToolUse hook in your Claude Code configuration",
+            "Return 'defer' as the permission decision in the hook",
+            "Resume the session using `claude-code -p --resume` command",
+            "The hook will re-evaluate the tool call upon resumption"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 10,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.89",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#2189",
+              "published_at": "2026-04-01T07:28:38.482Z"
+            }
+          ],
+          "created_at": "2026-04-01T07:28:52.087Z"
+        },
+        {
+          "id": "tip-2026-07-05-2",
+          "headline": "Update permission mode references to 'manual' after upgrading Claude Code",
+          "summary": "The default permission mode across CLI, VS Code, and JetBrains is now called 'Manual' instead of 'default'. Existing configs using 'default' still work, but scripts or docs referencing the old name should be updated for clarity.",
+          "actionable_steps": [
+            "Search your configs and scripts for `--permission-mode default` or `\"defaultMode\": \"default\"`",
+            "Replace with `--permission-mode manual` or `\"defaultMode\": \"manual\"`",
+            "Verify behavior matches expectations in CLI, VS Code, and JetBrains integrations"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code Docs: Best Practices",
+              "url": "https://docs.anthropic.com/en/docs/claude-code/best-practices",
+              "published_at": "2026-07-05T11:04:18.157Z"
+            }
+          ],
+          "created_at": "2026-07-05T11:04:26.651Z"
+        },
+        {
+          "id": "tip-2026-05-14-1",
+          "headline": "Use terminalSequence field to enable desktop notifications from Claude Code hooks",
+          "summary": "The terminalSequence field allows Claude Code hooks to emit desktop notifications, window titles, and terminal bells even when running without a controlling terminal. This is particularly useful for background processes or automated workflows that need to communicate status updates to users.",
+          "actionable_steps": [
+            "Update your hook JSON output to include the terminalSequence field",
+            "Configure the field to emit the desired notification type (desktop notification, window title, or bell)",
+            "Test the hook in an environment without a controlling terminal to verify notifications work"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 10,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.141",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21141",
+              "published_at": "2026-05-14T07:54:03.971Z"
+            }
+          ],
+          "created_at": "2026-05-14T07:54:20.369Z"
+        },
+        {
+          "id": "tip-2026-07-08-5",
+          "headline": "Use Claude Code's VS Code extension features to streamline your workflow",
+          "summary": "The VS Code integration offers checkpoints for rewinding changes, background process monitoring, terminal output inclusion in prompts, and git integration for commits and PRs, all of which speed up iterative development inside the IDE.",
+          "actionable_steps": [
+            "Install the Claude Code VS Code extension and sign in",
+            "Use checkpoints to rewind to earlier states when changes go wrong",
+            "Enable including terminal output in prompts so Claude sees command results directly",
+            "Use the git integration to create commits and pull requests, and try git worktrees for parallel tasks"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 10,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code Docs: Ide Integrations",
+              "url": "https://docs.anthropic.com/en/docs/claude-code/ide-integrations",
+              "published_at": "2026-07-08T09:17:26.998Z"
+            }
+          ],
+          "created_at": "2026-07-08T09:17:38.162Z"
+        },
+        {
+          "id": "tip-2026-07-07-2",
+          "headline": "Use workflow.run_id and workflow.name OTel attributes to trace workflow runs",
+          "summary": "Claude Code now emits workflow.run_id and workflow.name as OpenTelemetry attributes on telemetry from workflow-spawned agents. This lets teams reconstruct the full activity of a workflow run from their observability backend.",
+          "actionable_steps": [
+            "Ensure OpenTelemetry export is configured for your Claude Code instance",
+            "Query your OTel backend for workflow.run_id and workflow.name attributes",
+            "Filter/group traces by these attributes to reconstruct a workflow run's activity"
+          ],
+          "difficulty": "advanced",
+          "estimated_minutes": 15,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code Docs: Settings",
+              "url": "https://docs.anthropic.com/en/docs/claude-code/settings",
+              "published_at": "2026-07-07T10:15:46.132Z"
+            }
+          ],
+          "created_at": "2026-07-07T10:15:52.756Z"
+        }
+      ]
+    }
+  }
+}
