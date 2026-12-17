@@ -1,0 +1,242 @@
+{
+  "date": "2026-12-17",
+  "generated_at": "2026-12-17T05:50:06.744337Z",
+  "kind": "ai",
+  "digest": {
+    "lead": "Claude Code can now subscribe to events from MCP servers (beta), runs up to 64 subagents at once by default, and asks before running `git status`, `diff` and `log` outside auto mode.",
+    "themes": [
+      "MCP events",
+      "Subagents",
+      "Sign in with Claude"
+    ],
+    "summary": "Developers can now let users sign in to their plugins and apps with a Claude account, Anthropic's Rust SDK is in public beta, and Claude for Microsoft 365 gets redesigned redlining in Word."
+  },
+  "tabs": {
+    "claude_code": {
+      "label": "Claude Code",
+      "stories": [
+        {
+          "id": "claude-code-001",
+          "headline": "Subscribe to MCP server events, and run up to 64 subagents at once",
+          "summary": "The latest Claude Code releases add subscribing to events from MCP servers, an opt-in beta on Pro, Max and Ultra [1]. The default limit on subagents running at once in a session rises from 20 to 64, or 32 on machines with 4 GB of memory or less [1].",
+          "key_points": [
+            "Claude's `git status`, `diff` and `log` now ask first, except in auto mode where you trust a folder inside the repository [1]",
+            "A sandboxed command to a site you haven't allowed now fails at once and a card asks after the turn: `Ctrl+X O` allows it this session, `Ctrl+X Y` always [1]",
+            "Commands with a long `sleep` now run and move to the background at their timeout instead of being blocked [1]",
+            "A built-in Claude Platform plugin searches the Claude API docs as you build, on Pro, Max and Ultra; turn it off in `/plugin` [1]",
+            "Sandboxed sessions run shell startup files in an empty folder, so project-only aliases and functions don't load [1]"
+          ],
+          "impact": "If git commands now prompt you more than before, trust the repository's top folder in auto mode or allow them in your permission rules.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code 2.1.349 changelog",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21349",
+              "published_at": "2026-12-16T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-code-002",
+          "headline": "How the Claude Code team keeps its artifacts useful",
+          "summary": "The Claude Code team sorts artifacts into ephemeral ones, like a meeting brief nobody opens next week, and living ones, like a project tracker the team keeps coming back to [1]. Living artifacts get an owner and upkeep, which the team often delegates to Claude through a routine that runs on a schedule [1].",
+          "impact": "Before asking Claude for an artifact, decide how long it should live: that tells you whether it needs a routine to keep it current.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "How the Claude Code team uses Artifacts",
+              "url": "https://claude.com/resources/articles/how-the-claude-code-team-uses-artifacts",
+              "published_at": "2026-12-16T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "claude_ai": {
+      "label": "Claude.ai",
+      "stories": [
+        {
+          "id": "claude-ai-001",
+          "headline": "Sign in with Claude arrives for plugins, apps and websites",
+          "summary": "Developers can now add Claude as a sign-in option, in beta: users can sign up or sign in to supported plugins with their Claude account, and developers can add it to their own app or website too [1][2]. Sign-in apps can be created in the Claude Console without requesting access and tested with up to 10 users before review [2].",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Let users sign up and connect to your plugin with their Claude account",
+              "url": "https://claude.com/resources/articles/connect-plugins-with-claude-account",
+              "published_at": "2026-12-16T00:00:00.000Z"
+            },
+            {
+              "type": "blog",
+              "title": "Claude Platform release notes, December 16, 2026",
+              "url": "https://platform.claude.com/docs/en/release-notes/overview#december-16-2026",
+              "published_at": "2026-12-16T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-ai-002",
+          "headline": "Rust SDK in public beta, and OpenTelemetry export out of beta",
+          "summary": "Anthropic's Rust SDK is in public beta, with typed requests and responses, streaming, structured outputs, retries and OpenTelemetry tracing; install it with `cargo add anthropic` [1]. OpenTelemetry export is also out of beta and no longer needs its beta header [1].",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Platform release notes, December 16, 2026",
+              "url": "https://platform.claude.com/docs/en/release-notes/overview#december-16-2026",
+              "published_at": "2026-12-16T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-ai-003",
+          "headline": "Claude for Microsoft 365 gets redesigned redlining and better decks",
+          "summary": "Claude's tracked changes in Word are now listed in one place to accept or reject, with an expanded sidebar showing edits next to the chat [1]. In PowerPoint it follows company templates better and can work on several slides at once, using the first as a style guide [1].",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Advancing Claude for Microsoft 365",
+              "url": "https://claude.com/resources/articles/claude-for-microsoft-365-enterprise",
+              "published_at": "2026-12-16T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "community": {
+      "label": "Community",
+      "stories": []
+    },
+    "tips": {
+      "label": "Tips",
+      "stories": [
+        {
+          "id": "tip-2026-04-22-1",
+          "headline": "Enable forked subagents in external Claude Code builds",
+          "summary": "Forked subagents allow Claude Code to spawn separate agent processes for parallel task execution. This can improve performance for complex workflows that benefit from concurrent processing.",
+          "actionable_steps": [
+            "Set the environment variable CLAUDE_CODE_FORK_SUBAGENT=1",
+            "Restart Claude Code to apply the setting",
+            "Verify subagents are working by checking for multiple agent processes during complex tasks"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.117",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21117",
+              "published_at": "2026-04-22T07:29:52.517Z"
+            }
+          ],
+          "created_at": "2026-04-22T07:30:03.420Z"
+        },
+        {
+          "id": "tip-2026-08-06-3",
+          "headline": "Update Claude Code to patch the Bash permission bypass",
+          "summary": "A crafted Bash command could previously hide parts of itself from permission checks, and tab-padded or invisible Unicode characters could hide command content from approval dialogs. Updating closes this security gap.",
+          "actionable_steps": [
+            "Update Claude Code to v2.1.223 or later",
+            "Re-review any custom permission rules that rely on command string matching",
+            "Verify approval dialogs now display full command text before approving"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code Docs: Best Practices",
+              "url": "https://docs.anthropic.com/en/docs/claude-code/best-practices",
+              "published_at": "2026-08-06T09:32:34.672Z"
+            }
+          ],
+          "created_at": "2026-08-06T09:32:55.070Z"
+        },
+        {
+          "id": "tip-2026-08-06-1",
+          "headline": "Use owner wildcard entries to manage marketplace access at the org level",
+          "summary": "Claude Code now supports `\"owner/*\"` wildcard entries in managed settings, letting admins allow or block all marketplace repos under a GitHub org in one rule instead of listing each repo individually.",
+          "actionable_steps": [
+            "Open your managed settings file for Claude Code",
+            "Add an entry like `\"owner/*\"` under `strictKnownMarketplaces` or `blockedMarketplaces`",
+            "Replace `owner` with the GitHub org name you want to allow or block",
+            "Save and redeploy the settings to apply org-wide marketplace rules"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 10,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.223",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21223",
+              "published_at": "2026-08-06T09:32:34.294Z"
+            }
+          ],
+          "created_at": "2026-08-06T09:32:55.070Z"
+        },
+        {
+          "id": "tip-2026-05-13-1",
+          "headline": "Use case-insensitive agent type names in Claude Code configurations",
+          "summary": "Claude Code now accepts agent type names with any casing and separators. This makes configuration more flexible and reduces errors from formatting inconsistencies.",
+          "actionable_steps": [
+            "In your Claude Code configuration, use any casing for agent types (e.g., 'Code Reviewer', 'code-reviewer', 'CODE_REVIEWER')",
+            "Test that your existing configurations still work with the new flexible matching",
+            "Update documentation to reflect the more flexible naming convention"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.140",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21140",
+              "published_at": "2026-05-13T07:57:26.247Z"
+            }
+          ],
+          "created_at": "2026-05-13T07:57:42.216Z"
+        },
+        {
+          "id": "tip-2026-04-11-1",
+          "headline": "Use `/team-onboarding` command to generate teammate ramp-up guides",
+          "summary": "Claude Code can automatically create onboarding documentation for new team members based on your local usage patterns. This saves time creating training materials and ensures consistency in how team members learn your workflows.",
+          "actionable_steps": [
+            "Update to Claude Code v2.1.101 or later",
+            "Run the `/team-onboarding` command in your Claude Code interface",
+            "Review the generated ramp-up guide and customize as needed",
+            "Share the guide with new team members"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.101",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21101",
+              "published_at": "2026-04-11T07:20:03.789Z"
+            }
+          ],
+          "created_at": "2026-04-11T07:20:14.398Z"
+        }
+      ]
+    }
+  }
+}
