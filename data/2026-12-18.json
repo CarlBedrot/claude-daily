@@ -1,0 +1,223 @@
+{
+  "date": "2026-12-18",
+  "generated_at": "2026-12-18T05:50:04.966618Z",
+  "kind": "ai",
+  "digest": {
+    "lead": "`/code-review --stack` now reviews a branch and the branches it's stacked on in one run, and permission rules can target a single parameter of an MCP tool.",
+    "themes": [
+      "Code review",
+      "Permissions",
+      "Voice"
+    ],
+    "summary": "Claude's desktop app gets quick write, which lets you dictate into almost any app, and live translation in beta. Anthropic also collected how six teams evaluate new models, and how to start moving toward an AI-native development lifecycle."
+  },
+  "tabs": {
+    "claude_code": {
+      "label": "Claude Code",
+      "stories": [
+        {
+          "id": "claude-code-001",
+          "headline": "/code-review --stack reviews stacked branches together, and rules can target one MCP parameter",
+          "summary": "The latest Claude Code release adds `/code-review --stack` to review a branch and those it is stacked on in one run, with findings grouped by branch; with `--comment`, each finding goes to its own branch's pull request [1]. Settings files now accept deny and ask rules on one parameter of an MCP tool, such as `mcp__github__create_pull_request(repo:acme*)` [1].",
+          "key_points": [
+            "`/diff` gets tabs for each of your session's repositories, including ones added with `/add-dir` [1]",
+            "`sandbox.network.allowLocalPorts` lets sandboxed commands on macOS reach specific localhost ports [1]",
+            "Auto mode now blocks a recursive delete its safety check flags even when an ask rule covers it [1]",
+            "The `/claude-api` skill now supports Rust and uses the Anthropic SDK for Rust [1]",
+            "Organizations can redirect users from a plugin to a vetted copy with the `pluginRedirects` managed setting [1]"
+          ],
+          "impact": "Parameter-level rules let you allow an MCP tool in general while still blocking it for specific repositories or targets.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code 2.1.352 changelog",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21352",
+              "published_at": "2026-12-17T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-code-002",
+          "headline": "Where to start with an AI-native software lifecycle",
+          "summary": "A follow-up to Anthropic's guide on AI-native software development lays out the prerequisites and three steps for getting started: agree on targets, find your biggest bottleneck, and fix it with one team [1]. It notes that AI-assisted coding gets more work moving but backs up at code review and release evidence [1].",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "The path to an AI-native SDLC: where and how to start",
+              "url": "https://claude.com/resources/articles/the-path-to-an-ai-native-sdlc-where-and-how-to-start",
+              "published_at": "2026-12-17T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "claude_ai": {
+      "label": "Claude.ai",
+      "stories": [
+        {
+          "id": "claude-ai-001",
+          "headline": "Quick write lets you dictate into almost any app with Claude",
+          "summary": "Quick write, in beta in the Claude desktop app on Mac, Windows and Linux, lets you hold a shortcut and talk in almost any app or website, with Claude tidying what you said or drafting a reply for you to check [1]. Live translation, also in beta, translates out loud between you and someone who speaks another language, and voice mode and dictation get more languages [1].",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Talk instead of type with Claude in more apps and languages",
+              "url": "https://claude.com/resources/articles/talk-instead-of-type",
+              "published_at": "2026-12-17T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-ai-002",
+          "headline": "How six teams evaluate new models",
+          "summary": "Optiver, Rogo, Deloitte, Walleye Capital, Factory and Box describe how they test new models: build evals from real work, run every effort setting, score speed, cost and consistency next to accuracy, and keep checking the eval itself [1]. The post notes that models are starting to saturate many public benchmarks [1].",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "How to evaluate new models: four best practices from six teams",
+              "url": "https://claude.com/resources/articles/how-teams-evaluate-new-models",
+              "published_at": "2026-12-17T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "community": {
+      "label": "Community",
+      "stories": []
+    },
+    "tips": {
+      "label": "Tips",
+      "stories": [
+        {
+          "id": "tip-2026-05-09-1",
+          "headline": "Enable feedback surveys for enterprise OpenTelemetry users",
+          "summary": "If your enterprise captures telemetry data through OpenTelemetry, you can now re-enable Claude Code's session quality surveys to gather user feedback. This helps organizations collect structured feedback data alongside their existing telemetry infrastructure.",
+          "actionable_steps": [
+            "Set the environment variable CLAUDE_CODE_ENABLE_FEEDBACK_SURVEY_FOR_OTEL=true",
+            "Restart your Claude Code application",
+            "Verify that session quality surveys now appear in your Claude Code interface"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.136",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21136",
+              "published_at": "2026-05-09T07:31:06.758Z"
+            }
+          ],
+          "created_at": "2026-05-09T07:31:18.385Z"
+        },
+        {
+          "id": "tip-2026-05-27-1",
+          "headline": "Use `/code-review --fix` to automatically apply review findings",
+          "summary": "Instead of manually implementing code review suggestions, this command automatically applies reuse, simplification, and efficiency improvements to your working tree. This streamlines the code review process by eliminating the manual step of implementing suggested changes.",
+          "actionable_steps": [
+            "Run `/code-review --fix` command in Claude Code",
+            "Review the automatically applied changes in your working tree",
+            "Verify the improvements match your expectations"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 2,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.152",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21152",
+              "published_at": "2026-05-27T08:15:50.297Z"
+            }
+          ],
+          "created_at": "2026-05-27T08:16:08.822Z"
+        },
+        {
+          "id": "tip-2026-06-02-1",
+          "headline": "Enable acceptEdits mode for safer file modifications in Claude Code",
+          "summary": "Claude Code v2.1.160 introduced enhanced safety prompts in acceptEdits mode that warn before writing to potentially dangerous files like shell startup files and build configs. This prevents unintended command execution while still allowing necessary edits.",
+          "actionable_steps": [
+            "Update Claude Code to version 2.1.160 or later",
+            "Enable acceptEdits mode in your Claude Code configuration",
+            "Review and approve prompts when Claude attempts to edit shell startup files or build configs",
+            "Test that the safety prompts appear when editing files like .zshenv, .npmrc, or .pre-commit-config.yaml"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.160",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21160",
+              "published_at": "2026-06-02T08:29:37.508Z"
+            }
+          ],
+          "created_at": "2026-06-02T08:29:51.663Z"
+        },
+        {
+          "id": "tip-2026-12-06-1",
+          "headline": "Give Claude a check it can run, and enforce it with a Stop hook",
+          "summary": "Claude stops when work looks done. Anthropic's best practices recommend giving it something that returns pass or fail, such as tests, a build or a linter, so it can close the loop itself; a Stop hook makes that check mandatory [1].",
+          "actionable_steps": [
+            "Put the command that runs your tests or typecheck in CLAUDE.md, since that is the single most useful line it can hold",
+            "For a loose version, say it in the prompt: \"run the auth tests after, and keep going until they pass\"",
+            "To enforce it, add a Stop hook in .claude/settings.json that runs the check and exits with code 2 on failure, for example `pnpm tsc --noEmit 1>&2 || exit 2`",
+            "Ask Claude for evidence: the command it ran and its output, not just \"all tests pass\""
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 15,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Best practices for Claude Code: Give Claude a check to run",
+              "url": "https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run",
+              "published_at": "2026-12-06T00:00:00.000Z"
+            }
+          ],
+          "created_at": "2026-12-06T05:48:56.448437Z"
+        },
+        {
+          "id": "tip-2026-06-11-1",
+          "headline": "Configure AWS region in ~/.aws config files for Bedrock integration",
+          "summary": "Claude Code now reads AWS region from your local AWS config files when AWS_REGION environment variable isn't set. This follows AWS SDK precedence rules and simplifies setup for Bedrock users.",
+          "actionable_steps": [
+            "Create or edit ~/.aws/config file",
+            "Add [default] section with region = your-aws-region (e.g., us-east-1)",
+            "Remove or unset AWS_REGION environment variable to test the fallback",
+            "Use /status command in Claude Code to verify the region source"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 3,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.172",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21172",
+              "published_at": "2026-06-11T08:30:28.667Z"
+            }
+          ],
+          "created_at": "2026-06-11T08:30:42.369Z"
+        }
+      ]
+    }
+  }
+}
