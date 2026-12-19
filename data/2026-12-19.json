@@ -1,0 +1,223 @@
+{
+  "date": "2026-12-19",
+  "generated_at": "2026-12-19T05:50:02.404987Z",
+  "kind": "ai",
+  "digest": {
+    "lead": "Auto mode in Claude Code now sees the block rules in your settings, so it runs into them less often; and if you use a proxy with `ANTHROPIC_AUTH_TOKEN`, check that it still accepts your requests.",
+    "themes": [
+      "Auto mode",
+      "Proxies & TLS",
+      "Defensive security"
+    ],
+    "summary": "The Claude API, Console and claude.ai are moving to P-384 TLS certificates, and MCP tools can now return images to Claude in beta. Anthropic's security lead also lists seven longer-term projects for defenders."
+  },
+  "tabs": {
+    "claude_code": {
+      "label": "Claude Code",
+      "stories": [
+        {
+          "id": "claude-code-001",
+          "headline": "Auto mode now sees your block rules, and a proxy change to watch for",
+          "summary": "The latest Claude Code release shows Claude the block rules from your settings (`permissions.deny`, `autoMode.soft_deny`, `autoMode.hard_deny`) on every provider, so it runs into them less often [1]. With `ANTHROPIC_AUTH_TOKEN` and a custom `ANTHROPIC_BASE_URL`, `x-api-key` is now set only by `ANTHROPIC_API_KEY`, `apiKeyHelper` or a custom header; set one if your proxy answers 401 [1].",
+          "key_points": [
+            "`ctrl+x d` denies a blocked site or command and moves on to the next prompt [1]",
+            "Claude Code now warns that Claude Opus 4.1 retires on Bedrock on January 8, 2027; use `/model` to switch [1]",
+            "`claude -p --output-format json` adds `earlier_results` with answers from earlier turns when background work starts another turn [1]",
+            "After an MCP sign-in from a link, Claude Code now asks you to confirm, with No selected [1]",
+            "`claude doctor` warns about Windows-style sandbox paths and managed settings that turn your sandbox off [1]"
+          ],
+          "impact": "If you route Claude Code through a proxy or gateway with an auth token, a 401 after updating likely means you need to set the API key header explicitly.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code 2.1.353 changelog",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21353",
+              "published_at": "2026-12-18T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "claude_ai": {
+      "label": "Claude.ai",
+      "stories": [
+        {
+          "id": "claude-ai-001",
+          "headline": "Claude's TLS certificates move to P-384, and MCP tools can return images",
+          "summary": "The TLS certificates for the Claude API, Claude Console and claude.ai are changing to P-384 keys; most clients need no changes, but one using TLS 1.2 without P-384 should enable TLS 1.3 or P-384 now, and the API will require TLS 1.3 in the future [1]. The MCP connector also gets images from MCP tools in beta, so Claude receives the images a tool returns [1].",
+          "impact": "Check older HTTP clients, proxies and any certificate pinning before the change reaches you.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Platform release notes, December 18, 2026",
+              "url": "https://platform.claude.com/docs/en/release-notes/overview#december-18-2026",
+              "published_at": "2026-12-18T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-ai-002",
+          "headline": "Seven security projects for defenders to start now",
+          "summary": "Following last week's quick steps, Anthropic Cybersecurity Lead Michael Moore lists seven longer-term projects for hardening against AI-enabled attacks, each with a first step to take now [1]. The first is observability that agents can use: write down the questions you'd need answered in an incident's first hour and time how long each takes today [1].",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Seven security projects for defenders to start now",
+              "url": "https://claude.com/resources/articles/seven-security-projects-defenders-start-now",
+              "published_at": "2026-12-18T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-ai-003",
+          "headline": "FlashProve can now hide a model's architecture while proving which model served a reply",
+          "summary": "A new release of FlashProve, Anthropic's open-source research prototype for attaching cryptographic proofs that replies came from a committed model, can now obscure the model's architecture as well as its weights [1]. As a proof of concept, it hid two quite different models, Llama 4 Maverick and NVIDIA's Nemotron 3 Super [1].",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Progress on FlashProve: New features and improved efficiency",
+              "url": "https://www.anthropic.com/research/progress-on-flashprove",
+              "published_at": "2026-12-17T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "community": {
+      "label": "Community",
+      "stories": []
+    },
+    "tips": {
+      "label": "Tips",
+      "stories": [
+        {
+          "id": "tip-2026-06-09-1",
+          "headline": "Use safe-mode flag to troubleshoot Claude Code issues",
+          "summary": "When Claude Code behaves unexpectedly, safe mode disables all customizations including CLAUDE.md files, plugins, skills, hooks, and MCP servers. This helps isolate whether issues stem from your configurations or the base application.",
+          "actionable_steps": [
+            "Run `claude-code --safe-mode` from your terminal",
+            "Alternatively, set the environment variable `CLAUDE_CODE_SAFE_MODE=true`",
+            "Test if your issue persists in safe mode",
+            "If the issue disappears, gradually re-enable customizations to identify the culprit"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.169",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21169",
+              "published_at": "2026-06-09T08:09:34.115Z"
+            }
+          ],
+          "created_at": "2026-06-09T08:09:48.571Z"
+        },
+        {
+          "id": "tip-2026-04-08-1",
+          "headline": "Enable Amazon Bedrock support with Mantle integration",
+          "summary": "Claude Code v2.1.94 added support for Amazon Bedrock through Mantle integration. This allows you to use Claude Code with Amazon's Bedrock service instead of the default API endpoints, potentially offering better performance or compliance for enterprise users.",
+          "actionable_steps": [
+            "Set the environment variable CLAUDE_CODE_USE_MANTLE=1 in your system or terminal",
+            "Restart Claude Code to apply the new configuration",
+            "Verify the connection is working by running a test query"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.94",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#2194",
+              "published_at": "2026-04-08T07:28:46.896Z"
+            }
+          ],
+          "created_at": "2026-04-08T07:29:00.150Z"
+        },
+        {
+          "id": "tip-2026-06-03-1",
+          "headline": "Set up OTEL_RESOURCE_ATTRIBUTES to track Claude Code usage by team",
+          "summary": "Claude Code v2.1.161 now includes OTEL_RESOURCE_ATTRIBUTES values as labels on metric datapoints. This allows you to slice and analyze usage metrics by custom dimensions like team, repository, or project. Essential for organizations wanting to track and optimize Claude usage across different groups.",
+          "actionable_steps": [
+            "Set the OTEL_RESOURCE_ATTRIBUTES environment variable with your desired labels (e.g., 'team=backend,repo=api-service')",
+            "Restart Claude Code to apply the new resource attributes",
+            "Check your metrics dashboard to verify the new labels appear on datapoints",
+            "Create queries or dashboards filtering by your custom dimensions"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 10,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.161",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21161",
+              "published_at": "2026-06-03T08:36:29.449Z"
+            }
+          ],
+          "created_at": "2026-06-03T08:36:43.310Z"
+        },
+        {
+          "id": "tip-2026-03-26-3",
+          "headline": "Use managed settings drop-in directory for team policy deployment",
+          "summary": "The new managed-settings.d/ directory allows multiple teams to deploy independent configuration fragments that automatically merge. This enables better organization of team-specific policies without conflicts.",
+          "actionable_steps": [
+            "Create a managed-settings.d/ directory alongside your managed-settings.json",
+            "Place individual team policy files in the directory (they merge alphabetically)",
+            "Name files with prefixes to control merge order (e.g., 01-team-a.json, 02-team-b.json)"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 10,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.81",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#2181",
+              "published_at": "2026-03-26T06:24:36.961Z"
+            }
+          ],
+          "created_at": "2026-03-26T06:24:56.786Z"
+        },
+        {
+          "id": "tip-2026-07-17-1",
+          "headline": "Use /fork to spin off background sessions without blocking your work",
+          "summary": "The /fork command now copies your current conversation into a separate background session visible in `claude agents`, letting you explore an alternate path while continuing your main session. The old in-session subagent behavior is now handled by the separate `/subtask` command.",
+          "actionable_steps": [
+            "Run `/fork` in an active Claude Code session to create a background copy of the conversation",
+            "Check `claude agents` to view and manage the forked session as its own row",
+            "Use `/subtask` instead if you want the old in-session subagent launch behavior"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.212",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21212",
+              "published_at": "2026-07-17T09:01:27.993Z"
+            }
+          ],
+          "created_at": "2026-07-17T09:01:49.469Z"
+        }
+      ]
+    }
+  }
+}
