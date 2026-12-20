@@ -1,0 +1,158 @@
+{
+  "date": "2026-12-20",
+  "generated_at": "2026-12-20T05:49:58.412458Z",
+  "kind": "ai",
+  "digest": {
+    "lead": "A quiet Sunday: no new Claude Code release or Anthropic announcement since Friday.",
+    "themes": [
+      "Quiet day"
+    ],
+    "summary": "Today's tip, from Anthropic's best practices: the few controls worth knowing by heart for steering a session, and when to start over instead of correcting again."
+  },
+  "tabs": {
+    "claude_code": {
+      "label": "Claude Code",
+      "stories": []
+    },
+    "claude_ai": {
+      "label": "Claude.ai",
+      "stories": []
+    },
+    "community": {
+      "label": "Community",
+      "stories": []
+    },
+    "tips": {
+      "label": "Tips",
+      "stories": [
+        {
+          "id": "tip-2026-12-20-1",
+          "headline": "Steer early: Esc when Claude drifts, and /clear after two failed corrections",
+          "summary": "Anthropic's best practices say no configuration replaces watching the first minute: press Esc the moment Claude heads somewhere you didn't intend, and after two failed corrections start over with /clear and a better prompt instead of a third correction [1].",
+          "actionable_steps": [
+            "Press `Esc` to stop Claude mid-action; it keeps everything up to that point so you can redirect",
+            "Use `/rewind` (or `Esc` twice on an empty prompt) to roll back code, conversation or both, which makes trying the bolder approach first low-risk",
+            "After two failed corrections, run `/clear` and write one new prompt that folds in what you learned",
+            "Remember checkpoints don't restore files that only a Bash command changed; keep using git",
+            "For multi-day work, `/rename oauth-migration` and later `claude --resume oauth-migration`"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Best practices for Claude Code: Steer the session",
+              "url": "https://code.claude.com/docs/en/best-practices#steer-the-session",
+              "published_at": "2026-12-20T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "tip-2026-04-10-1",
+          "headline": "Set up Google Vertex AI integration using the interactive wizard",
+          "summary": "Claude Code v2.1.98 introduced a guided setup wizard that simplifies connecting to Google Vertex AI. This eliminates manual configuration steps and reduces authentication errors by walking you through GCP setup, project selection, and credential verification.",
+          "actionable_steps": [
+            "Open Claude Code and go to the login screen",
+            "Select '3rd-party platform' option",
+            "Follow the interactive Google Vertex AI setup wizard",
+            "Complete GCP authentication, project and region configuration, and credential verification as prompted"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 10,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.98",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#2198",
+              "published_at": "2026-04-10T07:29:05.613Z"
+            }
+          ],
+          "created_at": "2026-04-10T07:29:24.319Z"
+        },
+        {
+          "id": "tip-2026-07-26-1",
+          "headline": "Enable strict network allowlisting for sandboxed commands",
+          "summary": "The new sandbox.network.strictAllowlist setting silently denies requests to non-allowlisted hosts instead of prompting, which tightens security for automated or unattended Claude Code runs. This is useful for CI/CD or agentic workflows where you don't want interactive approval prompts.",
+          "actionable_steps": [
+            "Open your Claude Code settings file (project or global)",
+            "Add the sandbox.network.strictAllowlist key set to true",
+            "Define your allowed hosts list to ensure required domains aren't blocked",
+            "Test a sandboxed command to confirm non-allowlisted hosts are denied silently"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 15,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.219",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21219",
+              "published_at": "2026-07-26T09:05:39.916Z"
+            }
+          ],
+          "created_at": "2026-07-26T09:05:51.398Z"
+        },
+        {
+          "id": "tip-001",
+          "created_at": "2026-03-08T00:00:00Z",
+          "headline": "Use @-mentions to give Claude Code precise file context",
+          "summary": "Boris Cherny, creator of Claude Code, recommends using @-mentions to point Claude at specific files instead of letting it search. This dramatically reduces token usage and improves accuracy since Claude works with the exact files you intend rather than guessing from project structure.",
+          "author": {
+            "name": "Boris Cherny",
+            "role": "Creator of Claude Code"
+          },
+          "actionable_steps": [
+            "Type @ in Claude Code to see a file picker with fuzzy search",
+            "Select the specific files relevant to your task before writing your prompt",
+            "Combine multiple @-mentions for cross-file tasks like refactoring"
+          ],
+          "sources": [
+            {
+              "type": "twitter",
+              "title": "Boris Cherny on using @-mentions effectively",
+              "url": "https://x.com/AriPerkkio/status/1929872553765572828",
+              "published_at": "2025-06-03T12:00:00Z"
+            }
+          ]
+        },
+        {
+          "id": "tip-2026-05-27-5",
+          "headline": "Create a CLAUDE.md file to provide project context",
+          "summary": "CLAUDE.md files give Claude persistent knowledge about your project's structure, conventions, and requirements. This helps Claude make better decisions and follow your specific guidelines consistently.",
+          "actionable_steps": [
+            "Create a CLAUDE.md file in your project root",
+            "Add project overview, coding standards, and key architectural decisions",
+            "Include file structure explanations and important context",
+            "Test that Claude references this information in its responses"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 10,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code Docs: Settings",
+              "url": "https://docs.anthropic.com/en/docs/claude-code/settings",
+              "published_at": "2026-05-27T08:15:51.508Z"
+            }
+          ],
+          "created_at": "2026-05-27T08:16:08.822Z"
+        }
+      ]
+    }
+  }
+}

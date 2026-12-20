@@ -1969,6 +1969,33 @@
         }
       ],
       "created_at": "2026-12-14T05:49:58.916808Z"
+    },
+    {
+      "id": "tip-2026-12-20-1",
+      "headline": "Steer early: Esc when Claude drifts, and /clear after two failed corrections",
+      "summary": "Anthropic's best practices say no configuration replaces watching the first minute: press Esc the moment Claude heads somewhere you didn't intend, and after two failed corrections start over with /clear and a better prompt instead of a third correction [1].",
+      "actionable_steps": [
+        "Press `Esc` to stop Claude mid-action; it keeps everything up to that point so you can redirect",
+        "Use `/rewind` (or `Esc` twice on an empty prompt) to roll back code, conversation or both, which makes trying the bolder approach first low-risk",
+        "After two failed corrections, run `/clear` and write one new prompt that folds in what you learned",
+        "Remember checkpoints don't restore files that only a Bash command changed; keep using git",
+        "For multi-day work, `/rename oauth-migration` and later `claude --resume oauth-migration`"
+      ],
+      "difficulty": "beginner",
+      "estimated_minutes": 5,
+      "author": {
+        "name": "Anthropic",
+        "role": "Official documentation"
+      },
+      "sources": [
+        {
+          "type": "blog",
+          "title": "Best practices for Claude Code: Steer the session",
+          "url": "https://code.claude.com/docs/en/best-practices#steer-the-session",
+          "published_at": "2026-12-20T00:00:00.000Z"
+        }
+      ],
+      "created_at": "2026-12-20T05:49:58.412458Z"
     }
   ]
 }
