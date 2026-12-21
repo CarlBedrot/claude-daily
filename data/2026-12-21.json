@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-21",
+  "generated_at": "2026-12-21T05:50:02.962543Z",
+  "kind": "ai",
+  "digest": {
+    "lead": "A quiet start to the week: no new Claude Code release or Anthropic announcement since Friday.",
+    "themes": [
+      "Quiet day"
+    ],
+    "summary": "Today's tip, from Anthropic's best practices: put your team's procedures in skills rather than CLAUDE.md, and keep side-effect workflows manual."
+  },
+  "tabs": {
+    "claude_code": {
+      "label": "Claude Code",
+      "stories": []
+    },
+    "claude_ai": {
+      "label": "Claude.ai",
+      "stories": []
+    },
+    "community": {
+      "label": "Community",
+      "stories": []
+    },
+    "tips": {
+      "label": "Tips",
+      "stories": [
+        {
+          "id": "tip-2026-12-21-1",
+          "headline": "Put team procedures in skills, not CLAUDE.md",
+          "summary": "Anthropic's best practices recommend saving procedures like a release process or incident runbook as a skill at `.claude/skills/<name>/SKILL.md`. Claude sees only the skill's name and description until a task calls for it, so a long procedure doesn't weigh on unrelated work the way it would in CLAUDE.md [1].",
+          "actionable_steps": [
+            "Create `.claude/skills/<name>/SKILL.md` with a `name`, a `description` and the steps",
+            "Only write down what Claude can't work out on its own, the same rule as for CLAUDE.md",
+            "For workflows with side effects, such as cutting a release, add `disable-model-invocation: true` so it only runs when you type the command yourself",
+            "Run it with `/<name>`, for example `/release`"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 15,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Best practices for Claude Code: Put team procedures in skills",
+              "url": "https://code.claude.com/docs/en/best-practices#put-team-procedures-in-skills",
+              "published_at": "2026-12-21T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "tip-2026-03-31-1",
+          "headline": "Set CLAUDE_CODE_NO_FLICKER=1 to eliminate screen flickering",
+          "summary": "This environment variable enables flicker-free alt-screen rendering with virtualized scrollback in Claude Code v2.1.88+. It provides a smoother visual experience when Claude Code switches between screen modes during long coding sessions.",
+          "actionable_steps": [
+            "Add 'export CLAUDE_CODE_NO_FLICKER=1' to your shell profile (.bashrc, .zshrc, etc.)",
+            "Restart your terminal or run 'source ~/.bashrc' to apply the change",
+            "Launch Claude Code to verify flicker-free rendering is active"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 2,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.88",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#2188",
+              "published_at": "2026-03-31T07:27:57.201Z"
+            }
+          ],
+          "created_at": "2026-03-31T07:28:07.414Z"
+        },
+        {
+          "id": "tip-2026-05-05-1",
+          "headline": "Use bare /color command to randomize your Claude Code session color",
+          "summary": "The /color command without arguments now automatically selects a random color for your session. This provides a quick way to visually distinguish different sessions without manually choosing colors.",
+          "actionable_steps": [
+            "Open Claude Code terminal",
+            "Type `/color` (without any arguments)",
+            "Press Enter to apply a random session color"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 1,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.128",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21128",
+              "published_at": "2026-05-05T07:35:25.104Z"
+            }
+          ],
+          "created_at": "2026-05-05T07:35:34.870Z"
+        },
+        {
+          "id": "tip-2026-04-24-1",
+          "headline": "Configure persistent Claude Code settings using ~/.claude/settings.json",
+          "summary": "Claude Code now saves your /config preferences (theme, editor mode, verbose output) to a persistent file instead of resetting each session. This eliminates the need to reconfigure your preferences every time you start Claude Code.",
+          "actionable_steps": [
+            "Run Claude Code and use /config to set your preferred theme, editor mode, and other settings",
+            "Verify settings are saved to ~/.claude/settings.json file",
+            "Test persistence by restarting Claude Code and confirming settings remain"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 2,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.119",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21119",
+              "published_at": "2026-04-24T07:32:40.639Z"
+            }
+          ],
+          "created_at": "2026-04-24T07:32:59.167Z"
+        },
+        {
+          "id": "tip-2026-07-05-3",
+          "headline": "Ensure disabledMcpServers/enabledMcpServers are arrays in .claude.json",
+          "summary": "A startup crash occurred when these fields were set to non-array values in .claude.json. Setting them correctly as arrays avoids this crash after upgrading Claude Code.",
+          "actionable_steps": [
+            "Open your .claude.json file",
+            "Check the `disabledMcpServers` and `enabledMcpServers` fields",
+            "Ensure both are formatted as arrays (e.g., `[]` or `[\"server1\"]`), not strings or objects"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 3,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code Docs: Mcp",
+              "url": "https://docs.anthropic.com/en/docs/claude-code/mcp",
+              "published_at": "2026-07-05T11:04:18.452Z"
+            }
+          ],
+          "created_at": "2026-07-05T11:04:26.651Z"
+        }
+      ]
+    }
+  }
+}

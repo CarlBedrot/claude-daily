@@ -1996,6 +1996,32 @@
         }
       ],
       "created_at": "2026-12-20T05:49:58.412458Z"
+    },
+    {
+      "id": "tip-2026-12-21-1",
+      "headline": "Put team procedures in skills, not CLAUDE.md",
+      "summary": "Anthropic's best practices recommend saving procedures like a release process or incident runbook as a skill at `.claude/skills/<name>/SKILL.md`. Claude sees only the skill's name and description until a task calls for it, so a long procedure doesn't weigh on unrelated work the way it would in CLAUDE.md [1].",
+      "actionable_steps": [
+        "Create `.claude/skills/<name>/SKILL.md` with a `name`, a `description` and the steps",
+        "Only write down what Claude can't work out on its own, the same rule as for CLAUDE.md",
+        "For workflows with side effects, such as cutting a release, add `disable-model-invocation: true` so it only runs when you type the command yourself",
+        "Run it with `/<name>`, for example `/release`"
+      ],
+      "difficulty": "intermediate",
+      "estimated_minutes": 15,
+      "author": {
+        "name": "Anthropic",
+        "role": "Official documentation"
+      },
+      "sources": [
+        {
+          "type": "blog",
+          "title": "Best practices for Claude Code: Put team procedures in skills",
+          "url": "https://code.claude.com/docs/en/best-practices#put-team-procedures-in-skills",
+          "published_at": "2026-12-21T00:00:00.000Z"
+        }
+      ],
+      "created_at": "2026-12-21T05:50:02.962543Z"
     }
   ]
 }
