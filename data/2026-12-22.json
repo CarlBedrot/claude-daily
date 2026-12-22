@@ -1,0 +1,228 @@
+{
+  "date": "2026-12-22",
+  "generated_at": "2026-12-22T05:50:11.494784Z",
+  "kind": "ai",
+  "digest": {
+    "lead": "Claude Opus 5.6 and Sonnet 5.6 are out, at the same prices as 5.5, and they are now Claude Code's default Opus and Sonnet on most plans. Your saved effort level doesn't carry over: both start at medium.",
+    "themes": [
+      "New models",
+      "Breaking changes",
+      "3D Builds"
+    ],
+    "summary": "API code written for 5.5 can break on 5.6, so read the migration notes before switching. Anthropic also launched Claude 3D Builds in beta and shared new data on how AI is changing its own research."
+  },
+  "tabs": {
+    "claude_code": {
+      "label": "Claude Code",
+      "stories": [
+        {
+          "id": "claude-code-001",
+          "headline": "Opus 5.6 and Sonnet 5.6 become Claude Code's default models",
+          "summary": "The latest Claude Code release adds Claude Opus 5.6 (`claude-opus-5-6`) and Sonnet 5.6 (`claude-sonnet-5-6`) and makes them the default Opus and Sonnet on most plans and providers, both with 1M context at $4/$20 and $2/$10 per million tokens [1]. Opus 5.5 and Sonnet 5.5 picks saved to your account move to 5.6; model IDs written in your settings stay, and `/model claude-opus-5-5` takes you back [1].",
+          "key_points": [
+            "Effort starts at medium on both new models; a level or auto-compact window you saved for 5.5 doesn't carry over, so set it again with `/effort` or `/autocompact` [1]",
+            "Shift+Up/Down now changes effort directly from the prompt [1]",
+            "Claude can send local files to connectors that support it, and save files they offer, in the terminal, VS Code and desktop app; Team and Enterprise owners turn on File transfers [1]",
+            "Claude Code warns when auto memory's MEMORY.md is over its 200-line or 25 KB load limit [1]",
+            "`sandbox.filesystem.ask` lists paths that sandboxed commands can open only after you allow them [1]"
+          ],
+          "impact": "If you tuned effort for Opus 5.5 or Sonnet 5.5, check your setting today; otherwise you're now running at medium.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code 2.1.354 changelog",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21354",
+              "published_at": "2026-12-21T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "claude_ai": {
+      "label": "Claude.ai",
+      "stories": [
+        {
+          "id": "claude-ai-001",
+          "headline": "Claude Opus 5.6 and Sonnet 5.6 launch on the API, with breaking changes from 5.5",
+          "summary": "Anthropic launched Claude Opus 5.6, built for long-running agentic coding and knowledge work at $4/$20 per million tokens, and Sonnet 5.6, built for well-scoped coding, agent and enterprise work at $2/$10 [1]. Code written for 5.5 can break on 5.6, for example if it edits a conversation's system prompt, tools or earlier messages, and thinking summaries now arrive after the reasoning ends [1].",
+          "key_points": [
+            "On Sonnet 5.6 thinking is always on and default effort is medium; if you relied on Sonnet 5.5's `high` default, set effort explicitly [1]",
+            "Opus 5.6 requires 30-day data retention unless your organization is eligible for zero data retention [1]",
+            "Structured outputs and strict tool calls on newer models can stop with a new `schema_enforcement_failed` stop reason [1]",
+            "Thinking titles, short status lines about what Claude is working on, are in beta [1]"
+          ],
+          "impact": "Before switching production code to 5.6, work through the migration guide and test effort levels explicitly.",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Platform release notes, December 21, 2026",
+              "url": "https://platform.claude.com/docs/en/release-notes/overview#december-21-2026",
+              "published_at": "2026-12-21T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-ai-002",
+          "headline": "Claude 3D Builds turns ideas into printable 3D models",
+          "summary": "Claude 3D Builds, a new type of artifact in beta on Pro, Max and Ultra, lets you describe an object, refine the model with Claude, test it in a physics simulation and export it for 3D printing, without CAD experience [1]. Anthropic says it reflects better visual reasoning and spatial awareness in Opus 5.6 and Sonnet 5.6 [1].",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Turn ideas into physical objects with Claude 3D Builds",
+              "url": "https://claude.com/resources/articles/claude-3d-builds",
+              "published_at": "2026-12-21T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "claude-ai-003",
+          "headline": "Anthropic: the median researcher spends about 100 times more on AI agents than in January",
+          "summary": "In an update on how AI is changing its own research, Anthropic reports that the median researcher's spending on AI agents grew about 100 times in 2026, and that humans increasingly direct and supervise while AI does most of the work [1]. In October about 75% of analysis and building tasks ran that way, versus 14% of deciding tasks, and no area of research is fully autonomous [1].",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "How AI is changing AI research",
+              "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+              "published_at": "2026-12-21T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "community": {
+      "label": "Community",
+      "stories": []
+    },
+    "tips": {
+      "label": "Tips",
+      "stories": [
+        {
+          "id": "tip-2026-03-28-1",
+          "headline": "Add session tracking header for proxy aggregation",
+          "summary": "Use the `X-Claude-Code-Session-Id` header in your API requests to help proxies group requests by session without needing to parse request bodies. This improves routing and monitoring capabilities when using Claude Code through proxy servers.",
+          "actionable_steps": [
+            "Add the `X-Claude-Code-Session-Id` header to your Claude Code API requests",
+            "Set the header value to your session identifier",
+            "Configure your proxy to use this header for request aggregation instead of body parsing"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 10,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.86",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#2186",
+              "published_at": "2026-03-28T07:17:40.679Z"
+            }
+          ],
+          "created_at": "2026-03-28T07:18:00.001Z"
+        },
+        {
+          "id": "tip-2026-07-08-4",
+          "headline": "Set up a project CLAUDE.md file to guide Claude's behavior",
+          "summary": "CLAUDE.md files let you give Claude persistent, project-specific instructions so it follows your conventions automatically instead of repeating context in every prompt. Organizing rules properly (including path-specific rules and shared rules via symlinks) helps scale this across large teams.",
+          "actionable_steps": [
+            "Create a CLAUDE.md file at your project root with key conventions and instructions",
+            "Use .claude/rules/ to organize path-specific rules for different parts of the codebase",
+            "Use symlinks to share common rules across multiple projects",
+            "Run /memory to view and edit what Claude has auto-saved, and audit for accuracy"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 15,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code Docs: Memory",
+              "url": "https://docs.anthropic.com/en/docs/claude-code/memory",
+              "published_at": "2026-07-08T09:17:25.510Z"
+            }
+          ],
+          "created_at": "2026-07-08T09:17:38.162Z"
+        },
+        {
+          "id": "tip-2026-04-28-1",
+          "headline": "Use `alwaysLoad: true` in MCP server config to skip tool-search deferral",
+          "summary": "By default, Claude Code defers loading some MCP tools until they're needed. Setting `alwaysLoad: true` in your MCP server configuration ensures all tools from that server are immediately available without waiting for tool search to activate them.",
+          "actionable_steps": [
+            "Open your MCP server configuration file",
+            "Add `\"alwaysLoad\": true` to the server config object",
+            "Restart Claude Code to apply the changes"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.121",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21121",
+              "published_at": "2026-04-28T07:44:25.570Z"
+            }
+          ],
+          "created_at": "2026-04-28T07:44:45.297Z"
+        },
+        {
+          "id": "tip-2026-04-29-1",
+          "headline": "Set ANTHROPIC_BEDROCK_SERVICE_TIER to control AWS Bedrock performance",
+          "summary": "You can now configure which AWS Bedrock service tier Claude Code uses by setting an environment variable. This lets you choose between default performance, flexible pricing, or priority processing depending on your needs.",
+          "actionable_steps": [
+            "Set the environment variable ANTHROPIC_BEDROCK_SERVICE_TIER to one of: 'default', 'flex', or 'priority'",
+            "Restart Claude Code to apply the new service tier setting",
+            "Verify the tier is active by checking that requests include the X-Amzn-Bedrock-Service-Tier header"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.122",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21122",
+              "published_at": "2026-04-29T07:40:05.702Z"
+            }
+          ],
+          "created_at": "2026-04-29T07:40:17.675Z"
+        },
+        {
+          "id": "tip-2026-05-08-1",
+          "headline": "Configure worktree base reference to preserve unpushed commits",
+          "summary": "The latest Claude Code update changed the default behavior for worktrees to branch from origin instead of local HEAD, potentially losing unpushed commits. Setting the baseRef to 'head' preserves your local work when creating new worktrees.",
+          "actionable_steps": [
+            "Open your Claude Code settings",
+            "Add or modify the setting: \"worktree.baseRef\": \"head\"",
+            "Save the configuration file"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 2,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.133",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21133",
+              "published_at": "2026-05-08T07:29:29.198Z"
+            }
+          ],
+          "created_at": "2026-05-08T07:29:43.717Z"
+        }
+      ]
+    }
+  }
+}
