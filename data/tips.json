@@ -2022,6 +2022,32 @@
         }
       ],
       "created_at": "2026-12-21T05:50:02.962543Z"
+    },
+    {
+      "id": "tip-2026-12-24-1",
+      "headline": "Pick the right effort level, and use ultrathink for one hard question",
+      "summary": "With Opus 5.6 and Sonnet 5.6 starting at medium effort, Anthropic's best practices explain when to move it: raise it for work where overlooked cases matter, lower it for quick back-and-forth, and save max for hard problems Claude works through on its own [1].",
+      "actionable_steps": [
+        "Use `/effort high` or `/effort xhigh` for a bug in code you didn't write, a flaky test, or a schema change where every reader must be found",
+        "Use `/effort low` for brainstorming, first sketches or a quick rename you're reviewing step by step",
+        "Save `max` for hard unattended problems like hunting for a security vulnerability; on ordinary tasks it tends to overthink",
+        "For one tricky question in otherwise routine work, put `ultrathink` in that prompt instead of changing the setting"
+      ],
+      "difficulty": "beginner",
+      "estimated_minutes": 5,
+      "author": {
+        "name": "Anthropic",
+        "role": "Official documentation"
+      },
+      "sources": [
+        {
+          "type": "blog",
+          "title": "Best practices for Claude Code: Change the model and effort",
+          "url": "https://code.claude.com/docs/en/best-practices#change-the-model-and-effort",
+          "published_at": "2026-12-24T00:00:00.000Z"
+        }
+      ],
+      "created_at": "2026-12-24T05:50:45.558618Z"
     }
   ]
 }
