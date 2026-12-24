@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-24",
+  "generated_at": "2026-12-24T05:50:45.558618Z",
+  "kind": "ai",
+  "digest": {
+    "lead": "A quiet Christmas Eve: Claude Code's latest release is fixes only, and today's tip covers when to raise or lower effort now that Opus 5.6 and Sonnet 5.6 start at medium.",
+    "themes": [
+      "Effort levels",
+      "Formal mathematics"
+    ],
+    "summary": "Anthropic also published a guest post on a toolkit for formalizing an entire field of mathematics in Lean."
+  },
+  "tabs": {
+    "claude_code": {
+      "label": "Claude Code",
+      "stories": []
+    },
+    "claude_ai": {
+      "label": "Claude.ai",
+      "stories": [
+        {
+          "id": "claude-ai-001",
+          "headline": "A toolkit for formalizing a whole field of mathematics in Lean",
+          "summary": "In a guest post, mathematician David Jordan describes an effort with Anthropic engineers to formalize the current state of quantum topology in Lean, producing a toolkit for building, testing and auditing formal mathematics at scale [1]. The resulting library covers the field's most important and active parts, including proofs of the cobordism hypothesis and geometric Langlands, which were almost entirely missing from Lean until now [1].",
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Tools for building a golden library for all of mathematics",
+              "url": "https://www.anthropic.com/research/tools-for-a-golden-library",
+              "published_at": "2026-12-23T00:00:00.000Z"
+            }
+          ]
+        }
+      ]
+    },
+    "community": {
+      "label": "Community",
+      "stories": []
+    },
+    "tips": {
+      "label": "Tips",
+      "stories": [
+        {
+          "id": "tip-2026-12-24-1",
+          "headline": "Pick the right effort level, and use ultrathink for one hard question",
+          "summary": "With Opus 5.6 and Sonnet 5.6 starting at medium effort, Anthropic's best practices explain when to move it: raise it for work where overlooked cases matter, lower it for quick back-and-forth, and save max for hard problems Claude works through on its own [1].",
+          "actionable_steps": [
+            "Use `/effort high` or `/effort xhigh` for a bug in code you didn't write, a flaky test, or a schema change where every reader must be found",
+            "Use `/effort low` for brainstorming, first sketches or a quick rename you're reviewing step by step",
+            "Save `max` for hard unattended problems like hunting for a security vulnerability; on ordinary tasks it tends to overthink",
+            "For one tricky question in otherwise routine work, put `ultrathink` in that prompt instead of changing the setting"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Best practices for Claude Code: Change the model and effort",
+              "url": "https://code.claude.com/docs/en/best-practices#change-the-model-and-effort",
+              "published_at": "2026-12-24T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "tip-2026-07-05-2",
+          "headline": "Update permission mode references to 'manual' after upgrading Claude Code",
+          "summary": "The default permission mode across CLI, VS Code, and JetBrains is now called 'Manual' instead of 'default'. Existing configs using 'default' still work, but scripts or docs referencing the old name should be updated for clarity.",
+          "actionable_steps": [
+            "Search your configs and scripts for `--permission-mode default` or `\"defaultMode\": \"default\"`",
+            "Replace with `--permission-mode manual` or `\"defaultMode\": \"manual\"`",
+            "Verify behavior matches expectations in CLI, VS Code, and JetBrains integrations"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code Docs: Best Practices",
+              "url": "https://docs.anthropic.com/en/docs/claude-code/best-practices",
+              "published_at": "2026-07-05T11:04:18.157Z"
+            }
+          ],
+          "created_at": "2026-07-05T11:04:26.651Z"
+        },
+        {
+          "id": "tip-2026-05-23-1",
+          "headline": "Use /usage command to track Claude Code resource consumption by category",
+          "summary": "The /usage command now provides detailed breakdowns of what's consuming your usage limits, including skills, subagents, plugins, and MCP server costs. This helps identify which features are driving your resource consumption for better optimization.",
+          "actionable_steps": [
+            "Type /usage in Claude Code",
+            "Review the per-category breakdown showing skills, subagents, plugins, and MCP-server costs",
+            "Identify high-usage categories to optimize your workflow"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 2,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.149",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21149",
+              "published_at": "2026-05-23T07:45:40.907Z"
+            }
+          ],
+          "created_at": "2026-05-23T07:45:56.432Z"
+        },
+        {
+          "id": "tip-2026-07-05-1",
+          "headline": "Set an idle timeout for AskUserQuestion dialogs via /config",
+          "summary": "In Claude Code v2.1.200, AskUserQuestion dialogs no longer auto-continue by default. If you want dialogs to proceed automatically after inactivity, you now need to explicitly opt into an idle timeout.",
+          "actionable_steps": [
+            "Run `/config` inside Claude Code",
+            "Locate the idle timeout setting for AskUserQuestion dialogs",
+            "Enable and set your desired timeout value"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 2,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.200",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21200",
+              "published_at": "2026-07-05T11:04:10.622Z"
+            }
+          ],
+          "created_at": "2026-07-05T11:04:26.651Z"
+        },
+        {
+          "id": "tip-2026-07-12-1",
+          "headline": "Use /doctor to trim bloated CLAUDE.md files",
+          "summary": "Claude Code's /doctor command now checks checked-in CLAUDE.md files and proposes cutting content that Claude could already derive from the codebase itself. This keeps context files lean and avoids redundant instructions that waste context window space.",
+          "actionable_steps": [
+            "Run `/doctor` in Claude Code within your project",
+            "Review the suggested trims to your checked-in CLAUDE.md file",
+            "Accept or reject each proposed cut based on whether the content is truly derivable from the codebase"
+          ],
+          "difficulty": "beginner",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.206",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21206",
+              "published_at": "2026-07-12T08:56:25.816Z"
+            }
+          ],
+          "created_at": "2026-07-12T08:56:37.604Z"
+        }
+      ]
+    }
+  }
+}
