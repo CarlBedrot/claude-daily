@@ -2048,6 +2048,32 @@
         }
       ],
       "created_at": "2026-12-24T05:50:45.558618Z"
+    },
+    {
+      "id": "tip-2026-12-25-1",
+      "headline": "Know what subagents cost, and make them cheaper",
+      "summary": "Subagents pay off for parallel work, keeping long output out of your context, and getting a fresh reviewer, but each one spends its own tokens against the same usage and may be slower than doing the task in place. Anthropic's best practices list ways to spend less on them [1].",
+      "actionable_steps": [
+        "Set `model: haiku` in a subagent's definition when its job is simple, like collecting the files that import a module",
+        "Ask subagents for short summaries back so their results don't fill your context anyway",
+        "Give a custom reviewer in `.claude/agents/` only `tools: Read, Grep, Glob` so it can't edit anything, enforced by Claude Code",
+        "If Claude does work itself and you wanted a subagent, ask for one in your prompt"
+      ],
+      "difficulty": "intermediate",
+      "estimated_minutes": 10,
+      "author": {
+        "name": "Anthropic",
+        "role": "Official documentation"
+      },
+      "sources": [
+        {
+          "type": "blog",
+          "title": "Best practices for Claude Code: Know what subagents cost",
+          "url": "https://code.claude.com/docs/en/best-practices#know-what-subagents-cost",
+          "published_at": "2026-12-25T00:00:00.000Z"
+        }
+      ],
+      "created_at": "2026-12-25T05:50:35.228702Z"
     }
   ]
 }
