@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-25",
+  "generated_at": "2026-12-25T05:50:35.228702Z",
+  "kind": "ai",
+  "digest": {
+    "lead": "A quiet Christmas Day: no Anthropic announcements, and the only Claude Code change is a small auto mode improvement for Git Bash on Windows.",
+    "themes": [
+      "Quiet day"
+    ],
+    "summary": "Today's tip, from Anthropic's best practices: what subagents actually cost, and three ways to make them cheaper."
+  },
+  "tabs": {
+    "claude_code": {
+      "label": "Claude Code",
+      "stories": []
+    },
+    "claude_ai": {
+      "label": "Claude.ai",
+      "stories": []
+    },
+    "community": {
+      "label": "Community",
+      "stories": []
+    },
+    "tips": {
+      "label": "Tips",
+      "stories": [
+        {
+          "id": "tip-2026-12-25-1",
+          "headline": "Know what subagents cost, and make them cheaper",
+          "summary": "Subagents pay off for parallel work, keeping long output out of your context, and getting a fresh reviewer, but each one spends its own tokens against the same usage and may be slower than doing the task in place. Anthropic's best practices list ways to spend less on them [1].",
+          "actionable_steps": [
+            "Set `model: haiku` in a subagent's definition when its job is simple, like collecting the files that import a module",
+            "Ask subagents for short summaries back so their results don't fill your context anyway",
+            "Give a custom reviewer in `.claude/agents/` only `tools: Read, Grep, Glob` so it can't edit anything, enforced by Claude Code",
+            "If Claude does work itself and you wanted a subagent, ask for one in your prompt"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 10,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Best practices for Claude Code: Know what subagents cost",
+              "url": "https://code.claude.com/docs/en/best-practices#know-what-subagents-cost",
+              "published_at": "2026-12-25T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "id": "tip-curated-podcast-ai-daily-brief",
+          "created_at": "2026-07-05T11:50:00Z",
+          "headline": "Podcast: The AI Daily Brief keeps you current in 20 minutes a day",
+          "summary": "The AI Daily Brief by Nathaniel Whittemore delivers daily news analysis on everything AI — from new model releases and agent tooling to the practical questions of how AI changes work. A good audio companion to this site: listen on the commute, then dig into the Claude-specific details here.",
+          "author": {
+            "name": "Nathaniel Whittemore",
+            "role": "Host, The AI Daily Brief"
+          },
+          "actionable_steps": [
+            "Search for 'The AI Daily Brief' in your podcast app (Apple Podcasts, Spotify) or visit aidailybrief.ai",
+            "Episodes are ~20 minutes — fits a commute or coffee break",
+            "The headline segment covers the day's biggest story; stay for the analysis"
+          ],
+          "sources": [
+            {
+              "type": "blog",
+              "title": "The AI Daily Brief — official site",
+              "url": "https://aidailybrief.ai/",
+              "published_at": "2026-07-05T00:00:00Z"
+            }
+          ]
+        },
+        {
+          "id": "tip-2026-04-03-1",
+          "headline": "Use _meta annotation to prevent large MCP tool results from being truncated",
+          "summary": "Claude Code now supports preserving large tool results (like database schemas) up to 500K characters by adding a special metadata annotation. This prevents important data from being cut off during processing.",
+          "actionable_steps": [
+            "Add `_meta[\"anthropic/maxResultSizeChars\"]` annotation to your MCP tool result",
+            "Set the value to your desired character limit (up to 500,000)",
+            "Test with large results like database schemas to verify they pass through completely"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.91",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#2191",
+              "published_at": "2026-04-03T07:25:14.262Z"
+            }
+          ],
+          "created_at": "2026-04-03T07:25:28.584Z"
+        },
+        {
+          "id": "tip-2026-07-08-2",
+          "headline": "Update to Claude Code v2.1.203 to fix background session stalls and stale tokens",
+          "summary": "This version resolves a macOS regression causing 15-20 second stalls when opening background sessions, fixes permanently unresponsive background sessions due to stale daemon tokens, and adds visibility improvements like login expiry warnings and a manual permission mode badge.",
+          "actionable_steps": [
+            "Update Claude Code to v2.1.203 or later",
+            "If using background/macOS sessions, confirm the 15-20s stall on switching sessions is resolved",
+            "Watch for the new login-expiry warning to re-authenticate before background sessions are interrupted",
+            "Check the footer for the grey pause badge to confirm manual permission mode status"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.203",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#21203",
+              "published_at": "2026-07-08T09:17:24.418Z"
+            }
+          ],
+          "created_at": "2026-07-08T09:17:38.162Z"
+        },
+        {
+          "id": "tip-2026-04-04-1",
+          "headline": "Use forceRemoteSettingsRefresh policy to ensure fresh configuration on startup",
+          "summary": "This setting forces Claude Code CLI to fetch the latest remote managed settings before starting and exits if the fetch fails. This ensures your CLI always runs with the most current configuration and prevents running with stale settings that might cause issues.",
+          "actionable_steps": [
+            "Open your Claude Code CLI configuration",
+            "Add the policy setting `forceRemoteSettingsRefresh: true`",
+            "Restart the CLI to verify it blocks startup until fresh settings are fetched"
+          ],
+          "difficulty": "intermediate",
+          "estimated_minutes": 5,
+          "author": {
+            "name": "Anthropic",
+            "role": "Official documentation"
+          },
+          "sources": [
+            {
+              "type": "blog",
+              "title": "Claude Code v2.1.92",
+              "url": "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md#2192",
+              "published_at": "2026-04-04T07:20:10.106Z"
+            }
+          ],
+          "created_at": "2026-04-04T07:20:24.316Z"
+        }
+      ]
+    }
+  }
+}
